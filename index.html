@@ -120,6 +120,15 @@ section{padding-block:clamp(56px,9vw,112px)}
 .shots{display:flex;gap:12px;margin-top:clamp(32px,5vw,56px)}
 .shots figure{margin:0;flex:var(--r) 1 0;min-width:0}
 .shots img{display:block;width:100%;height:auto}
+.score{container-type:inline-size;aspect-ratio:1.572;display:flex;flex-direction:column;justify-content:space-between;border-top:1.5px solid var(--ink)}
+.score .big{margin:0;padding-top:clamp(10px,2vw,20px);font-family:var(--f-display);font-weight:900;font-variation-settings:"wdth" 125;font-size:clamp(3.5rem,14vw,8.25rem);font-size:clamp(3.5rem,25cqw,8.75rem);line-height:.8;letter-spacing:-.04em;color:var(--cobalt);white-space:nowrap}
+.score .big small{margin-left:.35em;font-family:var(--f-body,inherit);font-size:max(1rem,.2em);font-weight:600;font-variation-settings:"wdth" 100;letter-spacing:0;color:var(--muted)}
+.score ol{list-style:none;counter-reset:rk;margin:0;padding:0}
+.score li{counter-increment:rk;display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:baseline;padding-block:clamp(5px,1.9cqw,12px);border-top:1px solid var(--line);color:var(--muted);font-variant-numeric:tabular-nums}
+.score li::before{content:counter(rk);font-size:var(--s-0)}
+.score b{font-family:var(--f-display);font-weight:800;font-variation-settings:"wdth" 108;font-size:clamp(1rem,3.8cqw,1.3rem);line-height:1.15}
+.score li:first-child{color:var(--ink);font-weight:600}
+@media (max-width:700px){.score{aspect-ratio:auto;gap:24px;margin-top:20px}}
 .shots figcaption{margin-top:8px;font-size:var(--s-0);color:var(--muted)}
 @media (max-width:700px){.shots{flex-wrap:wrap}.shots figure:last-child{flex-basis:100%}}
 
@@ -269,6 +278,7 @@ section{padding-block:clamp(56px,9vw,112px)}
         <h1 class="name" id="name"><span class="sr">Nassim Ouali</span><span class="ln" aria-hidden="true"><i>N</i><i>a</i><i>s</i><i>s</i><i>i</i><i>m</i></span><span class="ln ln2" aria-hidden="true"><i>O</i><i>u</i><i>a</i><i>l</i><i>i</i></span></h1>
         <script>
         /* Nimo -> N[ass]im O[uali]. N, i, m, O never leave; the other letters unfold between them.
+           Nimo rests on line two, right above the text, then line one rises: no hole under the name.
            Transforms only (in em), so nothing on the page shifts and it survives resizing. */
         (()=>{
           const HOLD=750;            // ms "Nimo" stays on screen before opening
@@ -292,14 +302,15 @@ section{padding-block:clamp(56px,9vw,112px)}
             const c=document.createElement('canvas').getContext('2d');c.font='900 200px '+getComputedStyle(h).fontFamily;
             const small=c.measureText('x').actualBoundingBoxAscent/c.measureText('O').actualBoundingBoxAscent||.75;
             const gap=at(a).x,shut=at(i).x-gap;               // room taken by "ass"
-            const oX=at(m).x+at(m).w-shut-at(O).x,up=at(l1).y-at(l2).y,end=at(O).x+at(O).w;
+            const oX=at(m).x+at(m).w-shut-at(O).x,drop=at(l2).y-at(l1).y,end=at(O).x+at(O).w;
+            run(l1,[{transform:`translateY(${drop}em)`,easing:'cubic-bezier(.5,0,.2,1)'},{transform:'none'}],0,600);
             [a,s1,s2].forEach(el=>run(el,[
               {transform:`translateX(${gap-at(el).x}em) scaleX(0)`,opacity:0,easing:ease},
               {opacity:1,offset:.6},{transform:'none',opacity:1}],450,850));
             [i,m].forEach(el=>run(el,[{transform:`translateX(${-shut}em)`,easing:ease},{transform:'none'}],450,850));
             O.style.transformOrigin=`0 ${base}em`;
             run(O,[
-              {transform:`translate(${oX}em,${up}em) scale(${small})`,easing:'cubic-bezier(.5,0,.3,1)'},
+              {transform:`translate(${oX}em,0em) scale(${small})`,easing:'cubic-bezier(.5,0,.3,1)'},
               {transform:`translate(${oX}em,0em) scale(1)`,offset:.45,easing:ease},
               {transform:'translate(0em,0em) scale(1)'}],0,1100);
             uali.forEach(el=>run(el,[
@@ -358,7 +369,17 @@ section{padding-block:clamp(56px,9vw,112px)}
     <div class="wrap shots">
       <figure style="--r:0.662"><img src="assets/hackshield-remise.jpg" width="728" height="1100" loading="lazy" alt="L’équipe 2bsy reçoit le premier prix sur scène / Team 2bsy receiving first prize on stage"><figcaption><span data-l="fr">Remise du premier prix</span><span data-l="en">Receiving first prize</span></figcaption></figure>
       <figure style="--r:0.955"><img src="assets/hackshield-prix.jpg" width="1051" height="1100" loading="lazy" alt="Nassim Ouali avec le chèque du premier prix HackShield / Nassim Ouali with the HackShield first prize cheque"><figcaption><span data-l="fr">Avec le chèque de l’équipe</span><span data-l="en">With the team’s cheque</span></figcaption></figure>
-      <figure style="--r:1.572"><img src="assets/hackshield-podium.jpg" width="720" height="458" loading="lazy" alt="Podiums HackShield : 2bsy première en Data &amp; IA / HackShield podiums: 2bsy first in Data &amp; AI"><figcaption><span data-l="fr">Classement final : 86,6/100</span><span data-l="en">Final ranking: 86.6/100</span></figcaption></figure>
+      <figure style="--r:1.572">
+        <div class="score">
+          <p class="big"><span data-l="fr">86,6</span><span data-l="en">86.6</span><small>/100</small></p>
+          <ol>
+            <li><b>2bsy</b><span><span data-l="fr">86,6</span><span data-l="en">86.6</span></span></li>
+            <li><b>ReLU</b><span><span data-l="fr">84,5</span><span data-l="en">84.5</span></span></li>
+            <li><b>Singularity</b><span><span data-l="fr">82,5</span><span data-l="en">82.5</span></span></li>
+          </ol>
+        </div>
+        <figcaption><span data-l="fr">Classement final, défi Data &amp; IA</span><span data-l="en">Final ranking, Data &amp; AI track</span></figcaption>
+      </figure>
     </div>
   </section>
 
