@@ -4,7 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
-<title>Nassim Ouali</title>
+<title>Nassim Ouali · Élève ingénieur logiciel</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Nassim Ouali — élève ingénieur en Génie Logiciel, ENSA Agadir. Backend Java/Spring, full stack, DevOps.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -60,13 +63,11 @@ code,.mono{font-family:var(--f-code);font-size:.85em}
 .hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;align-items:end;padding-top:clamp(24px,5vw,56px)}
 .hero-text{display:grid;gap:28px;padding-bottom:clamp(24px,6vw,72px);min-width:0}
 .name{font-size:var(--s-5);font-weight:900;letter-spacing:-.02em;line-height:.86;font-variation-settings:"wdth" 118}
-.name span{display:block}
+.name{position:relative;justify-self:start;cursor:default}
+.name .ln{display:block;white-space:nowrap}
 .name .ln2{color:var(--cobalt)}
-@media (prefers-reduced-motion:no-preference){
-  .name span{animation:stretch 1.4s cubic-bezier(.2,.8,.2,1) both}
-  .name .ln2{animation-delay:.12s}
-  @keyframes stretch{from{font-variation-settings:"wdth" 50;opacity:.0}35%{opacity:1}to{font-variation-settings:"wdth" 118}}
-}
+.name .ln i{display:inline-block;font-style:normal;transform-origin:0 50%}
+.name .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .lede{font-size:var(--s-2);line-height:1.45;max-width:34ch}
 .status{display:inline-flex;align-items:center;gap:10px;font-size:var(--s-0);font-weight:600;border:1.5px solid var(--ink);padding:6px 14px;border-radius:999px;width:max-content;max-width:100%}
 .status i{width:8px;height:8px;border-radius:50%;background:var(--cobalt);box-shadow:0 0 0 4px color-mix(in srgb,var(--cobalt) 25%,transparent)}
@@ -261,7 +262,61 @@ section{padding-block:clamp(56px,9vw,112px)}
     <div class="hero">
       <div class="hero-text">
         <span class="status"><i aria-hidden="true"></i><span data-l="fr">Recherche un stage PFE · 2027</span><span data-l="en">Looking for a final-year internship · 2027</span></span>
-        <h1 class="name"><span>Nassim</span><span class="ln2">Ouali</span></h1>
+        <h1 class="name" id="name"><span class="sr">Nassim Ouali</span><span class="ln" aria-hidden="true"><i>N</i><i>a</i><i>s</i><i>s</i><i>i</i><i>m</i></span><span class="ln ln2" aria-hidden="true"><i>O</i><i>u</i><i>a</i><i>l</i><i>i</i></span></h1>
+        <script>
+        /* Nimo -> N[ass]im O[uali]. N, i, m, O never leave; the other letters unfold between them.
+           Transforms only (in em), so nothing on the page shifts and it survives resizing. */
+        (()=>{
+          const HOLD=750;            // ms "Nimo" stays on screen before opening
+          const TOTAL=1700;          // ms for the whole transition
+          const h=document.getElementById('name');
+          if(!h.animate||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+          const [l1,l2]=h.querySelectorAll('.ln');
+          const [N,a,s1,s2,i,m]=l1.children,[O,...uali]=l2.children;
+          const ease='cubic-bezier(.65,0,.2,1)';
+          let anims=[],timer;
+          const run=(el,frames,delay,duration)=>{
+            const an=el.animate(frames,{delay,duration,endDelay:TOTAL-delay-duration,fill:'both',easing:'linear'});
+            an.pause();anims.push(an);
+          };
+          function build(){
+            anims.forEach(an=>an.cancel());anims=[];
+            const fs=parseFloat(getComputedStyle(h).fontSize),box=h.getBoundingClientRect();
+            const at=el=>{const b=el.getBoundingClientRect();return{x:(b.left-box.left)/fs,y:(b.top-box.top)/fs,w:b.width/fs}};
+            const probe=document.createElement('b');probe.style.cssText='display:inline-block;width:0;height:0';
+            l2.append(probe);const base=at(probe).y-at(l2).y;probe.remove();
+            const c=document.createElement('canvas').getContext('2d');c.font='900 200px '+getComputedStyle(h).fontFamily;
+            const small=c.measureText('x').actualBoundingBoxAscent/c.measureText('O').actualBoundingBoxAscent||.75;
+            const gap=at(a).x,shut=at(i).x-gap;               // room taken by "ass"
+            const oX=at(m).x+at(m).w-shut-at(O).x,up=at(l1).y-at(l2).y,end=at(O).x+at(O).w;
+            [a,s1,s2].forEach(el=>run(el,[
+              {transform:`translateX(${gap-at(el).x}em) scaleX(0)`,opacity:0,easing:ease},
+              {opacity:1,offset:.6},{transform:'none',opacity:1}],450,850));
+            [i,m].forEach(el=>run(el,[{transform:`translateX(${-shut}em)`,easing:ease},{transform:'none'}],450,850));
+            O.style.transformOrigin=`0 ${base}em`;
+            run(O,[
+              {transform:`translate(${oX}em,${up}em) scale(${small})`,easing:'cubic-bezier(.5,0,.3,1)'},
+              {transform:`translate(${oX}em,0em) scale(1)`,offset:.45,easing:ease},
+              {transform:'translate(0em,0em) scale(1)'}],0,1100);
+            uali.forEach(el=>run(el,[
+              {transform:`translateX(${end-at(el).x}em) scaleX(0)`,opacity:0,easing:'cubic-bezier(.2,.8,.2,1)'},
+              {opacity:1,offset:.5},{transform:'none',opacity:1}],1000,700));
+          }
+          const go=rate=>{clearTimeout(timer);anims.forEach(an=>{an.updatePlaybackRate(rate);an.play()})};
+          h.style.opacity=0;
+          const font=document.fonts?document.fonts.load('900 1em Anybody','Nassim Ouali').catch(()=>{}):0;
+          Promise.race([font,new Promise(ok=>setTimeout(ok,1500))]).then(()=>{
+            build();h.style.opacity='';
+            h.animate([{opacity:0,transform:'scaleX(.6)'},{opacity:1,transform:'none'}],{duration:500,easing:'cubic-bezier(.2,.8,.2,1)'});
+            h.style.transformOrigin='0 50%';
+            timer=setTimeout(()=>go(1),500+HOLD);
+            // mouse: hover folds back to Nimo, leaving reopens. touch: tap replays.
+            h.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')go(-1.4)});
+            h.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')go(1)});
+            h.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse'){go(-1.4);timer=setTimeout(()=>go(1),TOTAL/1.4+HOLD)}});
+          });
+        })();
+        </script>
         <p class="lede">
           <span data-l="fr">Élève ingénieur en Génie Logiciel à l’ENSA Agadir. J’écris surtout des backends Java et Spring Boot, et je les emmène jusqu’au conteneur, au pipeline et aux tests.</span>
           <span data-l="en">Software engineering student at ENSA Agadir. I mostly write Java and Spring Boot backends, and I take them all the way to the container, the pipeline and the tests.</span>
@@ -551,7 +606,7 @@ section{padding-block:clamp(56px,9vw,112px)}
 /* ---------- language ---------- */
 (function(){
   const root=document.documentElement;
-  function set(l){root.setAttribute('data-lang',l);root.lang=l;
+  function set(l){root.setAttribute('data-lang',l);root.lang=l;document.title=l==='en'?'Nassim Ouali · Software engineering student':'Nassim Ouali · Élève ingénieur logiciel';
     document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.set===l)));
     try{localStorage.setItem('no-lang',l)}catch(e){}
     if(window.renderBacklog)window.renderBacklog();}
