@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
-<title>Nassim Ouali · Élève ingénieur logiciel</title>
+<title>Nassim Ouali · Ingénieur logiciel</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -613,7 +613,7 @@ section{padding-block:clamp(56px,9vw,112px)}
 /* ---------- language ---------- */
 (function(){
   const root=document.documentElement;
-  function set(l){root.setAttribute('data-lang',l);root.lang=l;document.title=l==='en'?'Nassim Ouali · Software engineering student':'Nassim Ouali · Élève ingénieur logiciel';
+  function set(l){root.setAttribute('data-lang',l);root.lang=l;document.title=l==='en'?'Nassim Ouali · Software Engineer':'Nassim Ouali · Ingénieur logiciel';
     document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.set===l)));
     try{localStorage.setItem('no-lang',l)}catch(e){}
     if(window.renderBacklog)window.renderBacklog();}
