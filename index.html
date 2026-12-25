@@ -237,6 +237,13 @@ section{padding-block:clamp(56px,9vw,112px)}
   .lines div{grid-template-columns:minmax(0,1fr) auto}
   .lines .k{grid-column:1/-1}
   .hud .hint{display:none}
+  /* keep long words inside narrow screens */
+  .facts b{font-size:clamp(1.05rem,5.8vw,1.75rem);font-variation-settings:"wdth" 90}
+  .facts div:nth-child(even){padding-right:0}
+  .feat{grid-template-columns:minmax(0,1fr)}
+  .feat-meta a{overflow-wrap:anywhere}
+  h2{font-size:min(var(--s-4),11vw)}
+  .contact h2{font-size:min(var(--s-5),10.5vw)}
 }
 </style>
 </head>
