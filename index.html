@@ -62,7 +62,8 @@ code,.mono{font-family:var(--f-code);font-size:.85em}
 
 /* header */
 .top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:20px;flex-wrap:wrap}
-.mark{font-family:var(--f-display);font-weight:800;font-variation-settings:"wdth" 140;font-size:1.05rem;text-decoration:none;letter-spacing:.01em}
+.mark{font-family:var(--f-display);font-weight:900;font-variation-settings:"wdth" 112;font-size:1.5rem;line-height:1.1;letter-spacing:-.02em;text-decoration:none;transition:color .2s}.mark span{color:var(--cobalt);transition:color .2s}
+.mark:hover{color:var(--cobalt)}.mark:hover span{color:var(--ink)}
 .nav{display:flex;gap:22px;align-items:center;flex-wrap:wrap;font-size:var(--s-0)}
 .nav a{text-decoration:none;color:var(--muted)}
 .nav a:hover{color:var(--ink)}
@@ -374,7 +375,7 @@ main:focus{outline:none}
 
 <a class="skip" href="#top"><span data-l="fr">Aller au contenu</span><span data-l="en">Skip to content</span></a>
 <header class="bar" id="bar"><div class="wrap top">
-  <a class="mark" href="#top">N. OUALI</a>
+  <a class="mark" href="#top" aria-label="Nimo, haut de page / Nimo, back to top">Nim<span>o</span></a>
   <nav class="nav" aria-label="Sections">
     <a href="#projets"><span data-l="fr">Projets</span><span data-l="en">Work</span></a>
     <a href="#parcours"><span data-l="fr">Parcours</span><span data-l="en">Experience</span></a>
