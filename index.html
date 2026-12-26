@@ -10,7 +10,17 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Nassim Ouali — élève ingénieur en Génie Logiciel, ENSA Agadir. Backend Java/Spring, full stack, DevOps.">
+<meta name="description" content="Nassim Ouali. Ingénieur logiciel, spécialisé en Java et Spring Boot. Software engineer focused on Java and Spring Boot.">
+<link rel="canonical" href="https://nassimouali.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nassimouali.github.io/">
+<meta property="og:title" content="Nassim Ouali · Ingénieur logiciel / Software Engineer">
+<meta property="og:description" content="Ingénieur logiciel, spécialisé en Java et Spring Boot. Software engineer focused on Java and Spring Boot.">
+<meta property="og:image" content="https://nassimouali.github.io/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nassim Ouali, ingénieur logiciel / software engineer">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,300..900&family=Instrument+Sans:ital,wght@0,400..700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
@@ -124,7 +134,6 @@ section{padding-block:clamp(56px,9vw,112px)}
 .shots img{display:block;width:100%;height:auto}
 .shots .crop{aspect-ratio:1.27;object-fit:cover;object-position:0 97%} /* the people, without the screen behind them */
 .shots figcaption{margin-top:8px;font-size:var(--s-0);color:var(--muted)}
-@media (max-width:560px){.shots{flex-direction:column;gap:24px}.shots figure{flex:none}}
 
 /* who sees what */
 .asks{list-style:none;margin:0;padding:0;display:grid;gap:6px}
@@ -276,19 +285,14 @@ main:focus{outline:none}
 .open .pm::after{transform:none}
 .lit .pm,.row:hover .pm{color:var(--cobalt)}
 .proj::after{content:"";position:absolute;left:0;bottom:-2px;width:100%;height:3px;background:var(--cobalt);transform:scaleX(0);transform-origin:0 0}
-.cycling .lit::after{animation:tick 3.4s linear forwards}
+.cycling .lit::after{animation:tick 1.2s linear forwards}
 .cycling.hold .lit::after{animation-play-state:paused}
 @keyframes tick{to{transform:none}}
 .js .proj:not(.open) .fold{display:none}
 .proj .feat{border:0;padding-block:12px 48px}
 @media (prefers-reduced-motion:no-preference){.js .open .feat{animation:unfold .35s ease-out}}
 @keyframes unfold{from{opacity:0;transform:translateY(-10px)}}
-.cyc{grid-column:2;justify-self:start;display:none;min-height:32px;margin-top:-14px;padding:0;font:inherit;font-size:var(--s-0);color:var(--muted);text-decoration:underline;text-underline-offset:3px;background:none;border:0;cursor:pointer}
-.cyc:hover{color:var(--ink)}
-.js .cyc{display:block}.cyc.gone{visibility:hidden}
-.cyc.off-now>.off,.cyc:not(.off-now)>.on{display:none}.cyc.off-now>.on{display:inline}
-@media (max-width:900px){.cyc{grid-column:1}}
-@media (max-width:700px){.row{grid-template-columns:minmax(0,1fr) 24px;gap:4px 12px;padding:16px 0}.nm{font-size:clamp(1.35rem,6.6vw,2.2rem)}.sum{grid-row:2;grid-column:1/-1}.pm{grid-row:1;grid-column:2}.cyc{min-height:44px;margin-top:-8px}}
+@media (max-width:700px){.row{grid-template-columns:minmax(0,1fr) 24px;gap:4px 12px;padding:16px 0}.nm{font-size:clamp(1.35rem,6.6vw,2.2rem)}.sum{grid-row:2;grid-column:1/-1}.pm{grid-row:1;grid-column:2}}
 /* small projects in miniature */
 .mini-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px 24px;align-items:end;margin-top:72px;margin-bottom:24px}
 .mini-head h3{font-size:1.4rem;line-height:1.15}
@@ -361,6 +365,8 @@ main:focus{outline:none}
   .tl-out b{display:block;font-family:var(--f-display);font-weight:800;font-size:1.2rem}
   .off-code{grid-template-columns:1fr;margin-top:40px}
 }
+.links{display:inline-flex;gap:4px}
+@media (max-width:560px){.links{margin-left:-4px;gap:8px}.shots{gap:8px}.shots figcaption{font-size:.78rem;line-height:1.35}}
 </style>
 </head>
 <body>
@@ -450,13 +456,13 @@ main:focus{outline:none}
         })();
         </script>
         <p class="lede">
-          <span data-l="fr">Élève ingénieur en Génie Logiciel à l’ENSA Agadir. J’écris surtout des backends Java et Spring Boot, et je les emmène jusqu’au conteneur, au pipeline et aux tests.</span>
-          <span data-l="en">Software engineering student at ENSA Agadir. I mostly write Java and Spring Boot backends, and I take them all the way to the container, the pipeline and the tests.</span>
+          <span data-l="fr">Ingénieur logiciel, spécialisé en Java et Spring Boot. J’emmène mes backends jusqu’au conteneur, au pipeline et aux tests.</span>
+          <span data-l="en">Software engineer focused on Java and Spring Boot. I take my backends all the way to the container, the pipeline and the tests.</span>
         </p>
         <div class="hero-cta">
           <a class="btn primary" href="#projets"><span data-l="fr">Voir les projets</span><span data-l="en">See the work</span></a>
           <a class="btn" href="#contact"><span data-l="fr">Me contacter</span><span data-l="en">Get in touch</span></a>
-          <a class="textlink" href="https://github.com/NassimOUALI" target="_blank" rel="noopener">GitHub</a>
+          <span class="links"><a class="textlink" href="https://www.linkedin.com/in/nassim-ouali-a39340269/" target="_blank" rel="noopener">LinkedIn</a><a class="textlink" href="https://github.com/NassimOUALI" target="_blank" rel="noopener">GitHub</a></span>
         </div>
       </div>
       <figure class="portrait" style="margin:0">
@@ -465,7 +471,7 @@ main:focus{outline:none}
     </div>
     <div class="facts">
       <div><b>5</b><span data-l="fr">expériences en entreprise</span><span data-l="en">company placements</span></div>
-      <div><b>3</b><span data-l="fr">langues parlées</span><span data-l="en">languages spoken</span></div>
+      <div><b>5 min</b><span data-l="fr">pour une paie qui prenait 2 à 3 semaines</span><span data-l="en">for payroll that took 2 to 3 weeks</span></div>
       <div><b>32</b><span data-l="fr">classes de tests JUnit sur 2 API</span><span data-l="en">JUnit test classes across 2 APIs</span></div>
       <div><b>Casablanca</b><span data-l="fr">mobile au Maroc</span><span data-l="en">open to anywhere in Morocco</span></div>
     </div>
@@ -500,7 +506,6 @@ main:focus{outline:none}
       <div class="sec-head">
         <h2 id="proj-h"><span data-l="fr">Projets choisis</span><span data-l="en">Selected work</span></h2>
         <p><span data-l="fr">Deux projets d’IA menés en équipe, deux API Spring Boot, puis le reste de mon GitHub.</span><span data-l="en">Two AI projects built as a team, two Spring Boot APIs, then the rest of my GitHub.</span></p>
-        <button type="button" class="cyc" id="cyc"><span class="off"><span data-l="fr">Arrêter le défilement</span><span data-l="en">Stop the slideshow</span></span><span class="on"><span data-l="fr">Reprendre le défilement</span><span data-l="en">Resume the slideshow</span></span></button>
       </div>
 
       <div class="projs" id="projs">
@@ -599,7 +604,7 @@ main:focus{outline:none}
       </div>
 
       <div class="mini-head"><h3><span data-l="fr">Et neuf plus petits, en miniature</span><span data-l="en">And nine smaller ones, in miniature</span></h3>
-        <p><span data-l="fr">Chaque dessin montre ce que fait le projet. Survolez-le ou touchez-le pour le rejouer. Deux se manipulent&nbsp;: les bits et la courbe.</span><span data-l="en">Each drawing shows what the project does. Hover or tap to replay it. Two of them you can use: the bits and the curve.</span></p></div>
+        <p><span data-l="fr">Survolez ou touchez un dessin pour le rejouer.</span><span data-l="en">Hover or tap a drawing to replay it.</span></p></div>
       <ul class="minis" id="work">
         <li><div class="mini" data-d="cpu"><svg viewBox="0 0 320 168" aria-hidden="true"></svg></div>
           <h3><a href="https://github.com/NassimOUALI/Motorola-simulator" target="_blank" rel="noopener"><span data-l="fr">Simulateur Motorola 6809</span><span data-l="en">Motorola 6809 simulator</span></a></h3>
@@ -646,7 +651,7 @@ main:focus{outline:none}
     <div class="wrap">
       <div class="sec-head">
         <h2 id="xp-h"><span data-l="fr">Études et entreprise</span><span data-l="en">Study and work</span></h2>
-        <p><span data-l="fr">Cinq stages et missions depuis 2023, de l’industrie automobile au BTP. La ligne, ce sont mes études. Chaque branche est une entreprise, et chaque point, une chose que j’y ai faite.</span><span data-l="en">Five internships and freelance jobs since 2023, from automotive to construction. The line is my studies. Each branch is a company, and each dot is something I did there.</span></p>
+        <p><span data-l="fr">Cinq stages et missions depuis 2023, menés à côté de mes études.</span><span data-l="en">Five internships and freelance jobs since 2023, alongside my studies.</span></p>
       </div>
       <div class="xp">
         <svg class="graph" aria-hidden="true"></svg>
@@ -713,7 +718,7 @@ main:focus{outline:none}
     <div class="wrap">
       <div class="sec-head">
         <h2 id="sk-h"><span data-l="fr">Outils</span><span data-l="en">Toolkit</span></h2>
-        <p><span data-l="fr">Choisissez un outil pour voir où je m’en suis servi. Plus un nom est large, plus il a servi.</span><span data-l="en">Pick a tool to see where I used it. The wider the name, the more I’ve used it.</span></p>
+        <p><span data-l="fr">Choisissez un outil pour voir où je m’en suis servi.</span><span data-l="en">Pick a tool to see where I used it.</span></p>
       </div>
       <div class="tools" id="tools">
         <svg class="wires" aria-hidden="true"></svg>
@@ -763,6 +768,7 @@ main:focus{outline:none}
       <div class="lines">
         <div><span class="k">E-mail</span><a class="v" id="v-mail" href="mailto:nassimouali484@gmail.com">nassimouali484@gmail.com</a><button class="copy" id="cp-mail" type="button" data-copy="v-mail"><span data-l="fr">Copier</span><span data-l="en">Copy</span></button></div>
         <div><span class="k"><span data-l="fr">Téléphone</span><span data-l="en">Phone</span></span><a class="v" id="v-tel" href="tel:+212772907732">+212 772 907 732</a><button class="copy" id="cp-tel" type="button" data-copy="v-tel"><span data-l="fr">Copier</span><span data-l="en">Copy</span></button></div>
+        <div><span class="k">LinkedIn</span><a class="v" href="https://www.linkedin.com/in/nassim-ouali-a39340269/" target="_blank" rel="noopener">Nassim Ouali</a></div>
         <div><span class="k">GitHub</span><a class="v" href="https://github.com/NassimOUALI" target="_blank" rel="noopener">github.com/NassimOUALI</a><span></span></div>
       </div>
       <div class="foot"><span>© 2026 Nassim Ouali</span><span>Casablanca · Agadir</span></div>
@@ -796,17 +802,17 @@ main:focus{outline:none}
   links.forEach(l=>io.observe(document.querySelector(l.hash)));
 })();
 
-/* ---------- projects: names light up in turn; a click opens one and ends the tour ---------- */
+/* ---------- projects: names light up once, in turn; a click opens one ---------- */
 (function(){
-  const box=document.getElementById('projs'),items=[...box.children],cyc=document.getElementById('cyc');
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,STEP=3400;
-  let at=-1,timer=0,left=STEP,since=0,ended=reduce,stopped=false,seen=false,hold=false,over=-1;
+  const box=document.getElementById('projs'),items=[...box.children];
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,STEP=1200;
+  let at=-1,timer=0,left=STEP,since=0,ended=reduce,seen=false,hold=false,over=-1;
   const lit=i=>{at=i;items.forEach((x,n)=>x.classList.toggle('lit',n===i))};
-  const on=()=>!ended&&!stopped&&seen&&!hold;
-  function run(){clearTimeout(timer);box.classList.toggle('cycling',!ended&&!stopped);box.classList.toggle('hold',!on());if(on()){since=performance.now();timer=setTimeout(next,left)}}
-  function next(){left=STEP;lit((at+1)%items.length);run()}
+  const on=()=>!ended&&seen&&!hold;
+  function run(){clearTimeout(timer);box.classList.toggle('cycling',!ended);box.classList.toggle('hold',!on());if(on()){since=performance.now();timer=setTimeout(next,left)}}
+  function next(){if(at===items.length-1)return end();left=STEP;lit(at+1);run()}
   function pause(){if(on())left=Math.max(300,left-(performance.now()-since))}
-  function end(){pause();ended=true;clearTimeout(timer);lit(over);cyc.classList.add('gone');run()}
+  function end(){pause();ended=true;clearTimeout(timer);lit(over);run()}
   function open(x,force){
     end();const b=x.querySelector('.row'),y=b.getBoundingClientRect().top,to=force||!x.classList.contains('open');
     items.forEach(z=>{const o=z===x&&to;z.classList.toggle('open',o);z.querySelector('.row').setAttribute('aria-expanded',String(o))});
@@ -818,10 +824,7 @@ main:focus{outline:none}
     b.addEventListener('pointerleave',e=>{if(e.pointerType!=='mouse')return;over=-1;if(ended)return lit(-1);hold=false;run()});
     b.addEventListener('focus',()=>{if(!b.matches(':focus-visible'))return;if(ended)return lit(i);pause();hold=true;left=STEP;lit(i);run()});
     b.addEventListener('blur',()=>{if(ended)return lit(over);hold=false;run()})});
-  cyc.addEventListener('click',()=>{pause();stopped=!stopped;left=STEP;cyc.classList.toggle('off-now',stopped);run()});
-  if(reduce)cyc.classList.add('gone');
-  else if('IntersectionObserver'in window)new IntersectionObserver(es=>{pause();seen=es[0].isIntersecting;if(seen&&at<0&&!ended)lit(0);run()},{threshold:.35}).observe(box);
-  else cyc.classList.add('gone');
+  if(!reduce&&'IntersectionObserver'in window)new IntersectionObserver(es=>{pause();seen=es[0].isIntersecting;if(seen&&at<0&&!ended)lit(0);run()},{threshold:.35}).observe(box);
   // links to a project (hackathon section, shared links) open it
   const fromHash=()=>{const x=items.find(z=>'#'+z.id===location.hash);if(x){open(x,true);x.scrollIntoView()}};
   addEventListener('hashchange',fromHash);
