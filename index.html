@@ -183,13 +183,7 @@ section{padding-block:clamp(56px,9vw,112px)}
 .job .figure s{color:var(--muted);text-decoration-thickness:2px}
 
 /* skills + edu */
-.two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,72px)}
-.skills{display:grid;gap:0;border-top:1.5px solid var(--ink)}
-.skills div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,5fr);gap:16px;padding-block:14px;border-bottom:1px solid var(--line)}
-.skills dt{font-weight:600;font-size:.92rem}
-.skills dd{margin:0;color:var(--ink);font-size:.95rem}
 .side-h{font-family:var(--f-display);font-weight:800;font-variation-settings:"wdth" 115;font-size:var(--s-2);margin-bottom:14px}
-.langs{margin-top:28px;display:grid;gap:6px;font-size:.95rem}
 
 /* contact */
 .contact{background:var(--ink);color:var(--paper)}
@@ -208,7 +202,7 @@ section{padding-block:clamp(56px,9vw,112px)}
 @media (max-width:900px){
   .hero{grid-template-columns:1fr}
   .portrait{max-width:420px;justify-self:center}
-  .sec-head,.feat,.two{grid-template-columns:1fr}
+  .sec-head,.feat{grid-template-columns:1fr}
   .job{grid-template-columns:1fr 2fr}
   .job:not(.study)>div:last-child{grid-column:1/-1}
   .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -224,7 +218,6 @@ section{padding-block:clamp(56px,9vw,112px)}
   .top::after{content:"";order:1;flex-basis:100%;height:0}
   .phases a{display:inline-block;padding-block:4px}
   .job{grid-template-columns:1fr;gap:8px}
-  .skills div{grid-template-columns:1fr;gap:2px}
   .lines div{grid-template-columns:minmax(0,1fr) auto}
   .lines .v{grid-row:2;grid-column:1/-1}
   /* keep long words inside narrow screens */
@@ -337,6 +330,37 @@ main:focus{outline:none}
 .job:not(.study):hover .co{color:var(--cobalt)}
 @media (max-width:900px){.xp{--gx:80px}}
 @media (max-width:560px){.xp{--gx:56px}.job{padding-block:26px}}
+/* toolkit: pick a tool, see where it was used */
+.tools{position:relative;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,3fr);gap:0 clamp(72px,11vw,150px);align-items:stretch}
+.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.wires path{fill:none;stroke:var(--cobalt);stroke-width:2.5;stroke-linecap:round}
+@media (prefers-reduced-motion:no-preference){.wires path{stroke-dasharray:1;animation:wire .45s ease-out both}}
+@keyframes wire{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.tl-list{margin:0;border-top:1.5px solid var(--ink)}
+.tl-list div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 16px;align-items:baseline;padding-block:12px 14px;border-bottom:1px solid var(--line)}
+.tl-list dt{font-size:var(--s-0);color:var(--muted)}
+.tl-list dd{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px}
+.tl-list small{font-size:.9rem;color:var(--muted)}
+.tl,.pl{all:unset;cursor:pointer;color:var(--ink);transition:color .15s,opacity .15s}
+.tl{font-family:var(--f-display);font-weight:800;font-size:1.3rem;line-height:1.3;font-variation-settings:"wdth" var(--w);white-space:nowrap}
+.tl:focus-visible,.pl:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px}
+.pl-list{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink);display:flex;flex-direction:column;justify-content:space-between}
+.pl{display:block;font-size:.95rem;line-height:1.35;padding:4px 0 4px 10px}
+.tools.on .tl:not(.hit),.tools.on .pl:not(.hit){color:var(--muted)}
+.tools .hit{color:var(--cobalt)}
+.tools .pl.hit{font-weight:600}
+.tl-out{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.off-code{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,4fr) minmax(0,5fr);gap:8px 32px;align-items:baseline;margin-top:56px}
+.off-code .side-h{margin:0}
+@media (max-width:900px){
+  .tools{display:block}.pl-list,.wires{display:none}
+  .tl-list div{grid-template-columns:1fr}.tl-list dd{gap:4px 20px}
+  .tl{min-height:44px;display:inline-flex;align-items:center}
+  .tl-out{position:sticky;bottom:0;width:auto;height:auto;clip-path:none;overflow:visible;z-index:2;margin-top:16px;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));min-height:104px;box-sizing:border-box;background:var(--ink);color:var(--paper);line-height:1.45}
+  .tl-out .it{white-space:nowrap}
+  .tl-out b{display:block;font-family:var(--f-display);font-weight:800;font-size:1.2rem}
+  .off-code{grid-template-columns:1fr;margin-top:40px}
+}
 </style>
 </head>
 <body>
@@ -686,25 +710,48 @@ main:focus{outline:none}
   </section>
 
   <section id="competences" aria-labelledby="sk-h" style="padding-top:0">
-    <div class="wrap two">
-      <div>
-        <h2 id="sk-h" style="margin-bottom:28px"><span data-l="fr">Outils</span><span data-l="en">Toolkit</span></h2>
-        <dl class="skills" style="margin:0">
-          <div><dt><span data-l="fr">Langages</span><span data-l="en">Languages</span></dt><dd>Java, JavaScript, TypeScript, Python, PHP, C</dd></div>
-          <div><dt>Backend</dt><dd>Spring Boot, Spring Cloud, JEE, Hibernate / JPA, Laravel, Node.js, Express</dd></div>
-          <div><dt>Architecture</dt><dd>REST, <span data-l="fr">microservices</span><span data-l="en">microservices</span>, Clean Architecture, SOLID, design patterns, MVC</dd></div>
-          <div><dt>Frontend</dt><dd>React, Angular, Tailwind CSS, HTML, CSS, WordPress</dd></div>
-          <div><dt><span data-l="fr">Données</span><span data-l="en">Data</span></dt><dd>MySQL, MariaDB, PostgreSQL, MongoDB</dd></div>
-          <div><dt>DevOps</dt><dd>Git, GitLab CI/CD, Jenkins, Docker, AWS, Maven</dd></div>
-          <div><dt><span data-l="fr">Méthode</span><span data-l="en">Practice</span></dt><dd>Agile / Scrum, JUnit, QA</dd></div>
-        </dl>
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="sk-h"><span data-l="fr">Outils</span><span data-l="en">Toolkit</span></h2>
+        <p><span data-l="fr">Choisissez un outil pour voir où je m’en suis servi. Plus un nom est large, plus il a servi.</span><span data-l="en">Pick a tool to see where I used it. The wider the name, the more I’ve used it.</span></p>
       </div>
-      <div>
-        <div class="langs">
-          <p class="side-h" style="margin:0 0 6px"><span data-l="fr">Hors du code</span><span data-l="en">Off the keyboard</span></p>
-          <p><span data-l="fr">Arabe (maternelle), français et anglais courants.</span><span data-l="en">Arabic (native), fluent French and English.</span></p>
-          <p><span data-l="fr">Programmation compétitive, CTF de cybersécurité, échecs, sport.</span><span data-l="en">Competitive programming, cybersecurity CTFs, chess, sport.</span></p>
-        </div>
+      <div class="tools" id="tools">
+        <svg class="wires" aria-hidden="true"></svg>
+        <dl class="tl-list">
+          <div><dt><span data-l="fr">Langages</span><span data-l="en">Languages</span></dt><dd><button type="button" class="tl" data-p="le bm ss mo nc" style="--w:131" aria-pressed="false">Java</button><button type="button" class="tl" data-p="vc rh bi nc pb" style="--w:131" aria-pressed="false">Python</button><button type="button" class="tl" data-p="cl ec cv de" style="--w:118" aria-pressed="false">JavaScript</button><button type="button" class="tl" data-p="rc" style="--w:79" aria-pressed="false">C</button><button type="button" class="tl" data-p="ut" style="--w:79" aria-pressed="false">PHP</button><small><span data-l="fr">aussi</span><span data-l="en">also</span> TypeScript</small></dd></div>
+          <div><dt>Backend</dt><dd><button type="button" class="tl" data-p="le bm" style="--w:92" aria-pressed="false">Spring Boot</button><button type="button" class="tl" data-p="le bm ss" style="--w:105" aria-pressed="false">Hibernate / JPA</button><button type="button" class="tl" data-p="cl ec ag" style="--w:105" aria-pressed="false">Node.js</button><button type="button" class="tl" data-p="cl ec" style="--w:92" aria-pressed="false">Express</button><button type="button" class="tl" data-p="ss" style="--w:79" aria-pressed="false">JEE</button><button type="button" class="tl" data-p="ut" style="--w:79" aria-pressed="false">Laravel</button><small><span data-l="fr">aussi</span><span data-l="en">also</span> Spring Cloud</small></dd></div>
+          <div><dt>Architecture</dt><dd><button type="button" class="tl" data-p="le bm ag" style="--w:105" aria-pressed="false">REST</button><button type="button" class="tl" data-p="le bm" style="--w:92" aria-pressed="false">Design patterns</button><button type="button" class="tl" data-p="bm" style="--w:79" aria-pressed="false">Clean Architecture</button><button type="button" class="tl" data-p="bm" style="--w:79" aria-pressed="false">SOLID</button><button type="button" class="tl" data-p="ss" style="--w:79" aria-pressed="false">MVC</button><small><span data-l="fr">aussi</span><span data-l="en">also</span> microservices</small></dd></div>
+          <div><dt>Frontend</dt><dd><button type="button" class="tl" data-p="cl ag" style="--w:92" aria-pressed="false">React</button><button type="button" class="tl" data-p="de" style="--w:79" aria-pressed="false">HTML / CSS</button><button type="button" class="tl" data-p="ue" style="--w:79" aria-pressed="false">WordPress</button><small><span data-l="fr">aussi</span><span data-l="en">also</span> Angular, Tailwind CSS</small></dd></div>
+          <div><dt><span data-l="fr">Données</span><span data-l="en">Data</span></dt><dd><button type="button" class="tl" data-p="le bm ss ec ut" style="--w:131" aria-pressed="false">MySQL</button><button type="button" class="tl" data-p="rh" style="--w:79" aria-pressed="false">PostgreSQL</button><button type="button" class="tl" data-p="cl" style="--w:79" aria-pressed="false">MongoDB</button><small><span data-l="fr">aussi</span><span data-l="en">also</span> MariaDB</small></dd></div>
+          <div><dt><span data-l="fr">IA</span><span data-l="en">AI</span></dt><dd><button type="button" class="tl" data-p="vc rh" style="--w:92" aria-pressed="false">RAG</button><button type="button" class="tl" data-p="vc" style="--w:79" aria-pressed="false">YOLOv8</button><button type="button" class="tl" data-p="vc" style="--w:79" aria-pressed="false">Streamlit</button></dd></div>
+          <div><dt>DevOps</dt><dd><button type="button" class="tl" data-p="rh le bm" style="--w:105" aria-pressed="false">Docker</button><button type="button" class="tl" data-p="le bm ss" style="--w:105" aria-pressed="false">Maven</button><button type="button" class="tl" data-p="le" style="--w:79" aria-pressed="false">Jenkins</button><small><span data-l="fr">aussi</span><span data-l="en">also</span> Git, GitLab CI/CD, AWS</small></dd></div>
+          <div><dt><span data-l="fr">Méthode</span><span data-l="en">Practice</span></dt><dd><button type="button" class="tl" data-p="le bm" style="--w:92" aria-pressed="false">JUnit</button><small><span data-l="fr">aussi</span><span data-l="en">also</span> Agile / Scrum, QA</small></dd></div>
+        </dl>
+        <ul class="pl-list" aria-label="Projets et entreprises / Projects and companies">
+          <li><button type="button" class="pl" data-k="vc" aria-pressed="false">VeriClaim</button></li>
+          <li><button type="button" class="pl" data-k="rh" aria-pressed="false">MNT-RH</button></li>
+          <li><button type="button" class="pl" data-k="le" aria-pressed="false"><span data-l="fr">LEONI, demandes d’achat</span><span data-l="en">LEONI, purchase requests</span></button></li>
+          <li><button type="button" class="pl" data-k="bm" aria-pressed="false">Backlog Manager</button></li>
+          <li><button type="button" class="pl" data-k="ss" aria-pressed="false">StudySync</button></li>
+          <li><button type="button" class="pl" data-k="ec" aria-pressed="false"><span data-l="fr">API e-commerce</span><span data-l="en">E-commerce API</span></button></li>
+          <li><button type="button" class="pl" data-k="cl" aria-pressed="false">Chat-live</button></li>
+          <li><button type="button" class="pl" data-k="ut" aria-pressed="false">United Travel</button></li>
+          <li><button type="button" class="pl" data-k="mo" aria-pressed="false"><span data-l="fr">Simulateur Motorola 6809</span><span data-l="en">Motorola 6809 simulator</span></button></li>
+          <li><button type="button" class="pl" data-k="rc" aria-pressed="false">raycast.c</button></li>
+          <li><button type="button" class="pl" data-k="bi" aria-pressed="false"><span data-l="fr">Conversions binaires</span><span data-l="en">Binary conversions</span></button></li>
+          <li><button type="button" class="pl" data-k="cv" aria-pressed="false">Convexity</button></li>
+          <li><button type="button" class="pl" data-k="nc" aria-pressed="false">NeetCode</button></li>
+          <li><button type="button" class="pl" data-k="pb" aria-pressed="false">Perfect Beton</button></li>
+          <li><button type="button" class="pl" data-k="ag" aria-pressed="false">Agrofina</button></li>
+          <li><button type="button" class="pl" data-k="ue" aria-pressed="false">United Events and Services</button></li>
+          <li><button type="button" class="pl" data-k="de" aria-pressed="false">Deli’s</button></li>
+        </ul>
+        <div class="tl-out" aria-live="polite"></div>
+      </div>
+      <div class="off-code">
+        <p class="side-h"><span data-l="fr">Hors du code</span><span data-l="en">Off the keyboard</span></p>
+        <p><span data-l="fr">Arabe (maternelle), français et anglais courants.</span><span data-l="en">Arabic (native), fluent French and English.</span></p>
+        <p><span data-l="fr">Programmation compétitive, CTF de cybersécurité, échecs, sport.</span><span data-l="en">Competitive programming, cybersecurity CTFs, chess, sport.</span></p>
       </div>
     </div>
   </section>
@@ -876,6 +923,28 @@ main:focus{outline:none}
   let q=0;addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(()=>{q=0;grow()})},{passive:true});
   if('ResizeObserver'in window)new ResizeObserver(draw).observe(xp);else{addEventListener('resize',draw);draw()}
   new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-lang']});
+})();
+
+/* ---------- toolkit: tools on the left, places on the right, lines between ---------- */
+(function(){
+  const box=document.getElementById('tools'),svg=box.querySelector('.wires'),out=box.querySelector('.tl-out'),tools=[...box.querySelectorAll('.tl')],places=[...box.querySelectorAll('.pl')];
+  const uses=b=>b.dataset.p.split(' '),pairs=el=>el.classList.contains('tl')?places.filter(p=>uses(el).includes(p.dataset.k)):tools.filter(t=>uses(t).includes(el.dataset.k));
+  let pinned=tools[0],shown=null;
+  function show(el,again){if(el===shown&&!again)return;shown=el;const hits=pairs(el);
+    box.classList.add('on');[...tools,...places].forEach(b=>{b.classList.toggle('hit',b===el||hits.includes(b));b.setAttribute('aria-pressed',String(b===pinned))});
+    const o=svg.getBoundingClientRect();
+    svg.innerHTML=o.width?hits.map((h,i)=>{const T=(el.classList.contains('tl')?el:h).getBoundingClientRect(),Q=(el.classList.contains('tl')?h:el).getBoundingClientRect(),
+      x=T.left-o.left,y=T.bottom-o.top+2,e=box.querySelector('.tl-list').getBoundingClientRect().right-o.left,q=Q.left-o.left,r=(Q.top+Q.bottom)/2-o.top,k=(q-e)*.5;
+      return`<path pathLength="1" style="animation-delay:${i*40}ms" d="M${x.toFixed(1)} ${y.toFixed(1)}H${e.toFixed(1)}C${(e+k).toFixed(1)} ${y.toFixed(1)} ${(q-k).toFixed(1)} ${r.toFixed(1)} ${q.toFixed(1)} ${r.toFixed(1)}"/>`}).join(''):'';
+    if(el===pinned)out.innerHTML='<b>'+el.innerHTML+'</b>'+hits.map(h=>'<span class="it">'+h.innerHTML+'</span>').join(' · ')}
+  [...tools,...places].forEach(b=>{
+    b.addEventListener('click',()=>{pinned=b;show(b,true)});
+    b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')show(b)});
+    b.addEventListener('focus',()=>{if(b.matches(':focus-visible'))show(b)});b.addEventListener('blur',()=>show(pinned))});
+  box.addEventListener('pointerleave',()=>show(pinned));
+  if('ResizeObserver'in window)new ResizeObserver(()=>show(shown||pinned,true)).observe(box);else show(pinned);
+  document.fonts.ready.then(()=>show(shown||pinned,true));
+  new MutationObserver(()=>show(pinned,true)).observe(document.documentElement,{attributes:true,attributeFilter:['data-lang']});
 })();
 
 /* ---------- phones: open a project's diagram, or the rest of the list ---------- */
