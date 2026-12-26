@@ -412,8 +412,8 @@ main:focus{outline:none}
           };
           function build(){
             anims.forEach(an=>an.cancel());anims=[];
-            const fs=parseFloat(getComputedStyle(h).fontSize),box=h.getBoundingClientRect();
-            const at=el=>{const b=el.getBoundingClientRect();return{x:(b.left-box.left)/fs,y:(b.top-box.top)/fs,w:b.width/fs}};
+            const fs=parseFloat(getComputedStyle(h).fontSize),box=h.getBoundingClientRect(),kx=box.width/h.offsetWidth||1;   // kx: undo the opening stretch while measuring
+            const at=el=>{const b=el.getBoundingClientRect();return{x:(b.left-box.left)/fs/kx,y:(b.top-box.top)/fs,w:b.width/fs/kx}};
             const probe=document.createElement('b');probe.style.cssText='display:inline-block;width:0;height:0';
             l2.append(probe);const base=at(probe).y-at(l2).y;probe.remove();
             const c=document.createElement('canvas').getContext('2d');c.font='900 200px '+getComputedStyle(h).fontFamily;
@@ -446,8 +446,11 @@ main:focus{outline:none}
             h.animate([{opacity:0,transform:'scaleX(.6)'},{opacity:1,transform:'none'}],{duration:500,easing:'cubic-bezier(.2,.8,.2,1)'});
             h.style.transformOrigin='0 50%';
             timer=setTimeout(()=>go(1),500+HOLD);
-            // the opening size depends on the column, so measure again after a resize
-            let rs;addEventListener('resize',()=>{clearTimeout(rs);rs=setTimeout(()=>{clearTimeout(timer);build();anims.forEach(an=>an.finish())},150)});
+            // measure again when the letters or the column change size (late font, resize, zoom), and carry on from the same moment
+            const again=()=>{const o=anims[0],at=o.currentTime,on=o.playState==='running',rate=o.playbackRate;build();anims.forEach(an=>{an.currentTime=at;if(on){an.playbackRate=rate;an.play()}})};
+            let size='';const check=()=>{const s=[l1,l2,h.parentElement].map(e=>e.offsetWidth+'x'+e.offsetHeight).join()+[...l1.children,...l2.children].map(e=>e.offsetWidth);if(size&&s!==size)again();size=s};check();
+            if('ResizeObserver'in window){const ro=new ResizeObserver(check);[h,h.parentElement,...l1.children].forEach(e=>ro.observe(e))}else addEventListener('resize',check);
+            if(document.fonts)document.fonts.addEventListener('loadingdone',check);
             // mouse: hover folds back to Nimo, leaving reopens. touch: tap replays.
             h.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')go(-1.4)});
             h.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')go(1)});
