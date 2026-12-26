@@ -170,14 +170,6 @@ section{padding-block:clamp(56px,9vw,112px)}
 .formula{font-family:var(--f-code);font-size:.8rem;color:var(--muted)}
 
 /* other work */
-.work{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
-.work li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr) minmax(0,3fr) 64px;gap:20px;padding-block:18px;border-bottom:1px solid var(--line);align-items:baseline}
-.work h3{font-size:1.15rem}
-.work h3 a{text-decoration:none;display:inline-block;padding-block:4px;margin-block:-4px}
-.work h3 a:hover{text-decoration:underline}
-.work p{color:var(--ink);font-size:.95rem;min-width:0}
-.work .st{font-size:.82rem;color:var(--muted)}
-.work .yr{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.85rem;text-align:right}
 
 /* experience */
 .xp{display:grid;gap:0;border-top:1.5px solid var(--ink)}
@@ -224,9 +216,6 @@ section{padding-block:clamp(56px,9vw,112px)}
   .sec-head,.feat,.two{grid-template-columns:1fr}
   .job{grid-template-columns:1fr 2fr}
   .job>div:last-child{grid-column:1/-1}
-  .work li{grid-template-columns:minmax(0,1fr) auto}
-  .work p,.work .st{grid-column:1/-1}
-  .work .yr{grid-row:1;grid-column:2}
   .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
   .facts div:nth-child(3){padding-left:0;border-left:0}
   .facts div:nth-child(n+3){border-top:1px solid var(--line)}
@@ -269,11 +258,10 @@ main:focus{outline:none}
 .more{display:none;justify-self:start;min-height:44px;padding:8px 16px;font:inherit;font-size:.95rem;font-weight:600;border:1.5px solid var(--ink);border-radius:2px;background:transparent;color:var(--ink);cursor:pointer}
 @media (max-width:700px){
   .js .more{display:inline-block}
-  .js .work:not(.open) li:nth-child(n+4){display:none}
-  .work+.more{margin-top:20px}
-  .feat-meta a,.work h3 a,.phases a,.lines a.v{display:inline-flex;align-items:center;min-height:44px}
+  .js .minis:not(.open) li:nth-child(n+4){display:none}
+  .minis+.more{margin-top:20px}
+  .feat-meta a,.minis h3 a,.phases a,.lines a.v{display:inline-flex;align-items:center;min-height:44px}
   .feat-meta{gap:10px}.feat-meta a{margin-block:-4px}
-  .work h3 a{margin-block:-10px}
   .copy,.seg button{min-height:44px}
   .lang{overflow:visible}
   .lang button{position:relative;padding:7px 13px}
@@ -313,6 +301,34 @@ main:focus{outline:none}
 .cyc.off-now>.off,.cyc:not(.off-now)>.on{display:none}.cyc.off-now>.on{display:inline}
 @media (max-width:900px){.cyc{grid-column:1}}
 @media (max-width:700px){.row{grid-template-columns:minmax(0,1fr) 24px;gap:4px 12px;padding:16px 0}.nm{font-size:clamp(1.35rem,6.6vw,2.2rem)}.sum{grid-row:2;grid-column:1/-1}.pm{grid-row:1;grid-column:2}.cyc{min-height:44px;margin-top:-8px}}
+/* small projects in miniature */
+.mini-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px 24px;align-items:end;margin-top:72px;margin-bottom:24px}
+.mini-head h3{font-size:1.4rem;line-height:1.15}
+.mini-head p{color:var(--muted);max-width:56ch}
+.minis{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 20px}
+.minis li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-content:start;align-items:baseline}
+.mini{grid-column:1/-1;position:relative;background:var(--paper-2);aspect-ratio:320/168;margin-bottom:12px;overflow:hidden;box-shadow:inset 0 0 0 1.5px transparent;transition:box-shadow .2s}
+.minis li:hover .mini{box-shadow:inset 0 0 0 1.5px var(--cobalt)}
+.mini svg{display:block;width:100%;height:100%}
+.minis h3{font-size:1.15rem}
+.minis h3 a{text-decoration:none}.minis h3 a:hover,.minis li:hover h3 a{text-decoration:underline;text-decoration-color:var(--cobalt)}
+.minis p{grid-column:1/-1;font-size:.95rem;line-height:1.5}
+.minis .st{grid-column:1/-1;font-size:.82rem;color:var(--muted);margin-top:4px}
+.minis .yr{grid-column:2;grid-row:2;font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.mini .ik{fill:var(--ink)}.mini .cb{fill:var(--cobalt)}.mini .pn{fill:color-mix(in srgb,var(--line) 45%,transparent)}.mini .pp{fill:var(--paper)}
+.mini .ho{fill:var(--paper-2);stroke:var(--ink);stroke-width:2}
+.mini path{fill:none;stroke-width:2}.mini .ln{stroke:var(--line)}.mini .ry{stroke:var(--cobalt);stroke-width:1.3;opacity:.75}.mini .th{stroke:var(--ink);stroke-width:4}.mini .cl{stroke:var(--cobalt);stroke-width:3}.mini .ds{stroke:var(--line);stroke-dasharray:3 5}.mini .gp{stroke:var(--ink);stroke-dasharray:4 4}
+.mini text{fill:var(--ink);font:600 15px var(--f-body)}.mini .mo{font:600 16px var(--f-code)}.mini .big{font-size:22px}.mini .mu{fill:var(--muted)}.mini .iv{fill:var(--paper)}.mini .hot{fill:var(--cobalt-ink)}.mini .ct{fill:var(--cobalt)}.mini .sm{font-size:13px;fill:var(--muted)}
+.bitrow{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;padding:16px 12px 0;height:62%}
+.bit{all:unset;cursor:pointer;display:grid;align-content:center;justify-items:center;gap:2px;background:color-mix(in srgb,var(--line) 45%,transparent);color:var(--ink)}
+.bit b{font:800 1.35rem/1 var(--f-display)}.bit small{font-size:.75rem}
+.bit[aria-pressed=true]{background:var(--cobalt);color:var(--cobalt-ink)}
+.bit:hover{box-shadow:inset 0 0 0 2px var(--ink)}.bit:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+.num{display:flex;justify-content:space-between;gap:8px;padding:10px 14px}
+.num span{font-size:.78rem;color:var(--muted)}.num b{display:block;font:800 1.15rem/1.2 var(--f-display);color:var(--ink);font-variant-numeric:tabular-nums}
+.mini input{position:absolute;left:14px;right:14px;bottom:8px;width:calc(100% - 28px);height:28px;margin:0;accent-color:var(--cobalt);cursor:grab}
+@media (max-width:900px){.minis{grid-template-columns:repeat(2,minmax(0,1fr))}.mini-head{grid-template-columns:1fr}}
+@media (max-width:700px){.minis{grid-template-columns:1fr}.mini-head{margin-top:56px}.mini input{height:36px}}
 </style>
 </head>
 <body>
@@ -550,32 +566,43 @@ main:focus{outline:none}
       </article>
       </div>
 
-      <ul class="work" id="work" style="margin-top:48px">
-        <li><h3><a href="https://github.com/NassimOUALI/Motorola-simulator" target="_blank" rel="noopener"><span data-l="fr">Simulateur Motorola 6809</span><span data-l="en">Motorola 6809 simulator</span></a></h3>
+      <div class="mini-head"><h3><span data-l="fr">Et neuf plus petits, en miniature</span><span data-l="en">And nine smaller ones, in miniature</span></h3>
+        <p><span data-l="fr">Chaque dessin montre ce que fait le projet. Survolez-le ou touchez-le pour le rejouer. Deux se manipulent&nbsp;: les bits et la courbe.</span><span data-l="en">Each drawing shows what the project does. Hover or tap to replay it. Two of them you can use: the bits and the curve.</span></p></div>
+      <ul class="minis" id="work">
+        <li><div class="mini" data-d="cpu"><svg viewBox="0 0 320 168" aria-hidden="true"></svg></div>
+          <h3><a href="https://github.com/NassimOUALI/Motorola-simulator" target="_blank" rel="noopener"><span data-l="fr">Simulateur Motorola 6809</span><span data-l="en">Motorola 6809 simulator</span></a></h3>
           <p><span data-l="fr">Registres A, B, X, Y, U, S, DP, RAM, ROM et pile, avec exécution de programmes pas à pas.</span><span data-l="en">A, B, X, Y, U, S and DP registers, RAM, ROM and stack, with step-by-step program execution.</span></p>
           <span class="st">Java · Swing</span><span class="yr">2024</span></li>
-        <li><h3><a href="https://github.com/NassimOUALI/C_Raycasting" target="_blank" rel="noopener">raycast.c</a></h3>
+        <li><div class="mini" data-d="ray"><svg viewBox="0 0 320 168" aria-hidden="true"></svg></div>
+          <h3><a href="https://github.com/NassimOUALI/C_Raycasting" target="_blank" rel="noopener">raycast.c</a></h3>
           <p><span data-l="fr">Moteur de raycasting&nbsp;: algorithme DDA, textures 32×32 et correction de l’effet fish-eye.</span><span data-l="en">Raycasting engine: DDA stepping, 32×32 textures and fish-eye correction.</span></p>
           <span class="st">C · OpenGL/GLUT</span><span class="yr">2025</span></li>
-        <li><h3><a href="https://github.com/NassimOUALI/ProjetJEE" target="_blank" rel="noopener">StudySync</a></h3>
+        <li><div class="mini" data-d="week"><svg viewBox="0 0 320 168" aria-hidden="true"></svg></div>
+          <h3><a href="https://github.com/NassimOUALI/ProjetJEE" target="_blank" rel="noopener">StudySync</a></h3>
           <p><span data-l="fr">Planificateur de sessions d’étude en groupe, avec config de production&nbsp;: pool C3P0, logs Logback, protection CSRF.</span><span data-l="en">Group study session planner with a production setup: C3P0 pool, Logback logging, CSRF protection.</span></p>
           <span class="st">JEE · Hibernate · JSP · MySQL</span><span class="yr">2025</span></li>
-        <li><h3>United Travel</h3>
+        <li><div class="mini" data-d="trip"><svg viewBox="0 0 320 168" aria-hidden="true"></svg></div>
+          <h3>United Travel</h3>
           <p><span data-l="fr">Plateforme d’agence de voyages&nbsp;: circuits, promotions, liste de souhaits, tableau de bord admin, six langues et prix multi-devises.</span><span data-l="en">Travel agency platform: tours, promotions, wishlists, admin dashboard, six languages and multi-currency prices.</span></p>
           <span class="st">Laravel 11 · PHP · MySQL · <span data-l="fr">dépôt privé</span><span data-l="en">private repo</span></span><span class="yr">2025</span></li>
-        <li><h3><a href="https://github.com/NassimOUALI/Chat-live" target="_blank" rel="noopener">Chat-live</a></h3>
+        <li><div class="mini" data-d="chat"><svg viewBox="0 0 320 168" aria-hidden="true"></svg></div>
+          <h3><a href="https://github.com/NassimOUALI/Chat-live" target="_blank" rel="noopener">Chat-live</a></h3>
           <p><span data-l="fr">Messagerie en temps réel par salons, comptes utilisateurs et historique stocké.</span><span data-l="en">Real-time chat rooms with user accounts and stored history.</span></p>
           <span class="st">React · Node.js · Socket.io · MongoDB</span><span class="yr">2024</span></li>
-        <li><h3><a href="https://github.com/NassimOUALI/PFEbackend" target="_blank" rel="noopener"><span data-l="fr">API e-commerce</span><span data-l="en">E-commerce API</span></a></h3>
+        <li><div class="mini" data-d="shop"><svg viewBox="0 0 320 168" aria-hidden="true"></svg></div>
+          <h3><a href="https://github.com/NassimOUALI/PFEbackend" target="_blank" rel="noopener"><span data-l="fr">API e-commerce</span><span data-l="en">E-commerce API</span></a></h3>
           <p><span data-l="fr">Produits, catégories, panier, paiement et reçus, déployée sur Vercel.</span><span data-l="en">Products, categories, cart, checkout and receipts, deployed on Vercel.</span></p>
           <span class="st">Node.js · Express</span><span class="yr">2024</span></li>
-        <li><h3><a href="https://github.com/NassimOUALI/binary-conversion-project" target="_blank" rel="noopener"><span data-l="fr">Conversions binaires</span><span data-l="en">Binary conversions</span></a></h3>
+        <li><div class="mini" data-d="bits"><div class="bitrow" role="group" aria-label="8 bits"><button type="button" class="bit" aria-pressed="false" aria-label="Bit 7 (128)"><b>0</b><small>128</small></button><button type="button" class="bit" aria-pressed="false" aria-label="Bit 6 (64)"><b>0</b><small>64</small></button><button type="button" class="bit" aria-pressed="false" aria-label="Bit 5 (32)"><b>0</b><small>32</small></button><button type="button" class="bit" aria-pressed="false" aria-label="Bit 4 (16)"><b>0</b><small>16</small></button><button type="button" class="bit" aria-pressed="false" aria-label="Bit 3 (8)"><b>0</b><small>8</small></button><button type="button" class="bit" aria-pressed="false" aria-label="Bit 2 (4)"><b>0</b><small>4</small></button><button type="button" class="bit" aria-pressed="false" aria-label="Bit 1 (2)"><b>0</b><small>2</small></button><button type="button" class="bit" aria-pressed="false" aria-label="Bit 0 (1)"><b>0</b><small>1</small></button></div><div class="num"></div></div>
+          <h3><a href="https://github.com/NassimOUALI/binary-conversion-project" target="_blank" rel="noopener"><span data-l="fr">Conversions binaires</span><span data-l="en">Binary conversions</span></a></h3>
           <p><span data-l="fr">Bases 2 à 16, entiers signés (VS, CA1, CA2) et flottants IEEE 754, dans une app de bureau.</span><span data-l="en">Bases 2 to 16, signed integers (sign-magnitude, one’s and two’s complement) and IEEE 754 floats, in a desktop app.</span></p>
           <span class="st">Python · CustomTkinter</span><span class="yr">2026</span></li>
-        <li><h3><a href="https://github.com/NassimOUALI/convexity" target="_blank" rel="noopener">Convexity</a></h3>
+        <li><div class="mini" data-d="conv"><svg viewBox="0 0 320 168" aria-hidden="true"></svg><input type="range" min="0" max="1" step="0.01" value="0.6" aria-label="λ"></div>
+          <h3><a href="https://github.com/NassimOUALI/convexity" target="_blank" rel="noopener">Convexity</a></h3>
           <p><span data-l="fr">Visualiser l’inégalité de convexité sur n’importe quelle fonction, en faisant glisser λ, a et b.</span><span data-l="en">See the convexity inequality on any function by dragging λ, a and b.</span></p>
           <span class="st">JavaScript · p5.js</span><span class="yr">2024</span></li>
-        <li><h3><a href="https://github.com/NassimOUALI/neetcode-submissions" target="_blank" rel="noopener">NeetCode</a></h3>
+        <li><div class="mini" data-d="rain"><svg viewBox="0 0 320 168" aria-hidden="true"></svg></div>
+          <h3><a href="https://github.com/NassimOUALI/neetcode-submissions" target="_blank" rel="noopener">NeetCode</a></h3>
           <p><span data-l="fr">30 problèmes d’algorithmique résolus&nbsp;: LRU cache, trapping rain water, largest rectangle in histogram…</span><span data-l="en">30 algorithm problems solved: LRU cache, trapping rain water, largest rectangle in histogram…</span></p>
           <span class="st">Java · Python</span><span class="yr">2026</span></li>
       </ul>
@@ -745,6 +772,71 @@ main:focus{outline:none}
   document.fonts.load('800 40px Anybody').then(fit,fit).then(()=>{if(location.hash)fromHash()});
   let ft;addEventListener('resize',()=>{clearTimeout(ft);ft=setTimeout(fit,120)});
   new MutationObserver(fit).observe(document.documentElement,{attributes:true,attributeFilter:['data-lang']});
+})();
+
+/* ---------- small projects in miniature: draw(t) paints a frame, t goes from 0 to 1 ---------- */
+(function(){
+  const list=document.getElementById('work'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fr=()=>document.documentElement.dataset.lang!=='en',L=(a,b)=>fr()?a:b;
+  const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ez=t=>1-Math.pow(1-cl(t),3),seg=(t,a,b)=>ez((t-a)/(b-a)),hx=(n,l=2)=>n.toString(16).toUpperCase().padStart(l,'0');
+  const rect=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="${Math.max(0,h)}" class="${c}"/>`,line=(a,b,c,d,k='ln')=>`<path d="M${a} ${b}L${c} ${d}" class="${k}"/>`,
+    dot=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" class="${c}"/>`,txt=(x,y,s,c='',a='start')=>`<text x="${x}" y="${y}" class="${c}" text-anchor="${a}">${s}</text>`;
+  const D={
+    // 6809: 5 + 3 = 8, then A times B in D
+    cpu:{ms:4200,draw(t){const P=[['LDA','#$05'],['ADDA','#$03'],['LDB','#$08'],['MUL','']],R=[[0,0,4096],[5,0,4098],[8,0,4100],[8,8,4102],[0,64,4103]],n=Math.min(4,Math.floor(t*5)),[a,b,pc]=R[n];
+      return rect(16,12+Math.min(n,3)*37,150,34,'cb')+P.map((p,i)=>txt(26,35+i*37,p[0].padEnd(5,'\u00a0')+p[1],'mo'+(i===Math.min(n,3)?' hot':''))).join('')+
+        [['A',hx(a),n===1||n===2||n===4],['B',hx(b),n>2],['PC',hx(pc,4),0]].map(([k,v,h],i)=>txt(196,42+i*46,k,'mo mu')+txt(304,42+i*46,'$'+v,'mo big'+(h?' ct':''),'end')).join('')}},
+    // rays seen from above
+    ray:{ms:4200,draw(t){const W=[[16,12,288,6],[16,152,288,6],[16,12,6,146],[298,12,6,146],[118,12,6,58],[196,96,6,62],[232,54,34,6]],px=70+110*ez(t),py=112-44*Math.sin(ez(t)*Math.PI/2),an=.12+.8*Math.sin(t*Math.PI*2);let r='';
+      for(let i=0;i<=22;i++){const a=an+(i/22-.5)*1.15,dx=Math.cos(a),dy=Math.sin(a);let d=0;while(d<330){d+=2;const x=px+dx*d,y=py+dy*d;if(W.some(w=>x>=w[0]&&x<=w[0]+w[2]&&y>=w[1]&&y<=w[1]+w[3]))break}r+=line(px,py,(px+dx*d).toFixed(1),(py+dy*d).toFixed(1),'ry')}
+      return r+W.map(w=>rect(...w,'ik')).join('')+dot(px,py,6,'cb')}},
+    // three people, one session in the week
+    week:{ms:3000,draw(t){let s='';for(let x=0;x<5;x++)for(let y=0;y<3;y++)s+=rect(16+x*58,36+y*41,54,37,'pn');
+      L('LMMJV','MTWTF').split('').forEach((d,i)=>s+=txt(43+i*58,26,d,'sm','middle'));const S=[[0,1],[2,0],[3,2],[4,1]];
+      S.forEach(([x,y],i)=>{const k=seg(t,i*.2,i*.2+.3),o=(1-k)*26;if(k<=0)return;s+=`<g opacity="${k}">${rect(16+x*58,36+y*41-o,54,37,i===1?'cb':'ik')}`;for(let p=0;p<3;p++){const q=seg(t,.12+i*.2+p*.06,.3+i*.2+p*.06);s+=dot(29+x*58+p*14,54+y*41-o,5*q,'pp')}s+='</g>'});return s}},
+    // a trip, and its price tag changing currency
+    trip:{ms:4200,draw(t){const Q=[[36,122],[104,58],[186,104],[282,44]],k=ez(t)*3,i=Math.min(2,Math.floor(k)),f=cl(k-i),at=(n,u)=>{const a=Q[n],b=Q[n+1],c=[(a[0]+b[0])/2,Math.min(a[1],b[1])-26],v=1-u;return[v*v*a[0]+2*v*u*c[0]+u*u*b[0],v*v*a[1]+2*v*u*c[1]+u*u*b[1]]};let s='';
+      for(let n=0;n<3;n++){let d='',e='';for(let u=0;u<=1.001;u+=.05){const p=at(n,Math.min(1,u)).map(v=>v.toFixed(1)).join(' ');d+=(d?'L':'M')+p;if(n+u<=k+.001)e+=(e?'L':'M')+p}s+=`<path d="${d}" class="ds"/><path d="${e}" class="cl"/>`}
+      Q.forEach((q,n)=>s+=dot(q[0],q[1],6,n<=k+.02?'ik':'ho'));const p=at(i,f);const cur=['€','$','MAD'][Math.min(2,Math.floor(t*3))];
+      return s+dot(p[0],p[1],8,'cb')+rect(214,116,90,38,'ik')+txt(259,141,cur,'md iv','middle')}},
+    // a conversation
+    chat:{ms:3800,draw(t){const B=[[0,150],[1,104],[0,184],[1,138]];return B.map(([me,w],i)=>{const a=i*.24,k=seg(t,a+.1,a+.22),y=14+i*37,x=me?304-w:16;if(t<a)return'';
+      if(k<=0){const o=me?256:16;return rect(o,y,48,28,me?'cb':'pn')+[0,1,2].map(d=>dot(o+13+d*11,y+14-2.5*Math.sin((t*60)-d),3,me?'pp':'ik')).join('')}
+      return`<g opacity="${k}">${rect(x,y,w,28,me?'cb':'pn')+rect(x+12,y+12,(w-24)*k,4,me?'pp':'ik')}</g>`}).join('')}},
+    // basket, payment, receipt
+    shop:{ms:3600,draw(t){const k=seg(t,.5,.9),h=104*k;let s='';
+      for(let i=0;i<3;i++){const q=seg(t,i*.12,i*.12+.2);s+=`<g opacity="${q}">${rect(40+i*28,66-34*(q-1)*-1,22,28,i===1?'cb':'ik')}</g>`}
+      s+=`<path d="M22 58h10l12 58h76l12-44" class="th"/>`+dot(56,134,8,'ik')+dot(108,134,8,'ik')+rect(182,28,122,8,'ik');
+      s+=`<svg x="194" y="34" width="98" height="${Math.max(.1,h+14)}" viewBox="0 0 98 ${Math.max(.1,h+14)}"><g transform="translate(0 ${h-104})">${rect(0,0,98,104,'pp')+[0,1,2].map(i=>rect(12,14+i*17,44,4,'ik')+rect(70,14+i*17,16,4,'ik')).join('')+rect(12,66,74,2,'ik')+rect(12,80,30,7,'ik')+rect(58,80,28,7,'cb')}</g></svg>`;return s}},
+    // flip the bits: unsigned, two's complement, hex
+    bits:{ms:2600,v:42,draw(t){if(t<1)this.v=Math.round(42*ez(t));return''}},
+    // the chord stays above the curve
+    conv:{ms:3000,l:.6,draw(t){if(t<1)this.l=.5-.4*Math.cos(t*Math.PI*1.4);const l=this.l,X=x=>160+x*66,Y=y=>124-y*25,f=x=>x*x,a=-1.7,b=2,m=l*a+(1-l)*b,c=l*f(a)+(1-l)*f(b);let d='';for(let x=-2.1;x<=2.13;x+=.1)d+=(d?'L':'M')+X(x).toFixed(1)+' '+Y(f(x)).toFixed(1);
+      return `<path d="${d}" class="th"/>`+line(X(a),Y(f(a)),X(b),Y(f(b)),'cl')+line(X(m),Y(f(m)),X(m),Y(c),'gp')+dot(X(a),Y(f(a)),5,'ik')+dot(X(b),Y(f(b)),5,'ik')+dot(X(m),Y(f(m)),6,'ik')+dot(X(m),Y(c),7,'cb')+txt(X(a)-10,Y(f(a))+4,'a','md','end')+txt(X(b)+10,Y(f(b))+4,'b','md')}},
+    // trapping rain water, the classic example
+    rain:{ms:3200,draw(t){const H=[0,1,0,2,1,0,1,3,2,1,2,1],k=seg(t,.15,.95);let s='',sum=0;H.forEach((h,i)=>{const w=Math.min(Math.max(...H.slice(0,i+1)),Math.max(...H.slice(i)))-h,x=16+i*24,g=34;sum+=w;
+      if(w){const e=w*g*k;s+=rect(x,146-h*g-e,24.4,e,'cb')}if(h)s+=rect(x,146-h*g,24.4,h*g,'ik')});
+      if(t<.95)for(let i=0;i<12;i++){const y=(i*53+t*620)%150;s+=line(26+i*24,y,26+i*24,y+9,'cl')}
+      return line(16,147,304,147,'th')+s+txt(18,34,L('Eau\u00a0: ','Water: ')+Math.round(sum*k),'md')}}
+  };
+  [...list.children].forEach(li=>{const m=li.querySelector('.mini'),d=D[m.dataset.d],svg=m.querySelector('svg');let raf=0,done=false;
+    const bits=m.querySelectorAll('.bit'),out=m.querySelector('.num'),rng=m.querySelector('input');
+    const paint=t=>{const h=d.draw(t);if(svg)svg.innerHTML=h;
+      if(out){const v=d.v;bits.forEach((b,i)=>{const on=v>>(7-i)&1;b.setAttribute('aria-pressed',String(!!on));b.firstChild.textContent=on});
+        out.innerHTML=[[L('Décimal','Decimal'),v],[L('Hexa','Hex'),hx(v)],[L('Signé (CA2)','Signed (2’s c.)'),v>127?'−'+(256-v):v]].map(([k,n])=>`<span>${k}<b>${n}</b></span>`).join('')}
+      if(rng&&t<1)rng.value=d.l};
+    const play=()=>{cancelAnimationFrame(raf);if(reduce){paint(1);return}const s=performance.now();(function f(n){const t=cl((n-s)/d.ms);paint(t);if(t<1)raf=requestAnimationFrame(f)})(s)};
+    const hands=()=>{cancelAnimationFrame(raf);done=true};                          // the visitor is using it: stop animating
+    m.play=()=>{if(!done)play()};m.paint=()=>paint(1);
+    bits.forEach((b,i)=>b.addEventListener('click',()=>{hands();d.v^=1<<(7-i);paint(1)}));
+    if(rng)rng.addEventListener('input',()=>{hands();d.l=+rng.value;paint(1)});
+    li.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')m.play()});
+    if(svg)svg.addEventListener('click',()=>{if(matchMedia('(hover:none)').matches)m.play()});
+    paint(1)});
+  const minis=[...list.querySelectorAll('.mini')];
+  new MutationObserver(()=>minis.forEach(m=>m.paint())).observe(document.documentElement,{attributes:true,attributeFilter:['data-lang']});
+  // each one plays once when it first comes into view
+  if(!reduce&&'IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.filter(e=>e.isIntersecting).forEach((e,i)=>{io.unobserve(e.target);setTimeout(e.target.play,i*220)}),{threshold:.6});minis.forEach(m=>io.observe(m))}
 })();
 
 /* ---------- phones: open a project's diagram, or the rest of the list ---------- */
