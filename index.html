@@ -711,13 +711,13 @@ main:focus{outline:none}
 (function(){
   const box=document.getElementById('projs'),items=[...box.children],cyc=document.getElementById('cyc');
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,STEP=3400;
-  let at=-1,timer=0,left=STEP,since=0,ended=reduce,stopped=false,seen=false,hold=false;
+  let at=-1,timer=0,left=STEP,since=0,ended=reduce,stopped=false,seen=false,hold=false,over=-1;
   const lit=i=>{at=i;items.forEach((x,n)=>x.classList.toggle('lit',n===i))};
   const on=()=>!ended&&!stopped&&seen&&!hold;
   function run(){clearTimeout(timer);box.classList.toggle('cycling',!ended&&!stopped);box.classList.toggle('hold',!on());if(on()){since=performance.now();timer=setTimeout(next,left)}}
   function next(){left=STEP;lit((at+1)%items.length);run()}
   function pause(){if(on())left=Math.max(300,left-(performance.now()-since))}
-  function end(){pause();ended=true;clearTimeout(timer);lit(-1);cyc.classList.add('gone');run()}
+  function end(){pause();ended=true;clearTimeout(timer);lit(over);cyc.classList.add('gone');run()}
   function open(x,force){
     end();const b=x.querySelector('.row'),y=b.getBoundingClientRect().top,to=force||!x.classList.contains('open');
     items.forEach(z=>{const o=z===x&&to;z.classList.toggle('open',o);z.querySelector('.row').setAttribute('aria-expanded',String(o))});
@@ -725,10 +725,10 @@ main:focus{outline:none}
   }
   items.forEach((x,i)=>{const b=x.querySelector('.row');
     b.addEventListener('click',()=>open(x));
-    b.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse'||ended)return;pause();hold=true;if(at!==i)left=STEP;lit(i);run()});
-    b.addEventListener('pointerleave',e=>{if(e.pointerType!=='mouse'||ended)return;hold=false;run()});
-    b.addEventListener('focus',()=>{if(ended||!b.matches(':focus-visible'))return;pause();hold=true;left=STEP;lit(i);run()});
-    b.addEventListener('blur',()=>{if(ended)return;hold=false;run()})});
+    b.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse')return;over=i;if(ended)return lit(i);pause();hold=true;if(at!==i)left=STEP;lit(i);run()});
+    b.addEventListener('pointerleave',e=>{if(e.pointerType!=='mouse')return;over=-1;if(ended)return lit(-1);hold=false;run()});
+    b.addEventListener('focus',()=>{if(!b.matches(':focus-visible'))return;if(ended)return lit(i);pause();hold=true;left=STEP;lit(i);run()});
+    b.addEventListener('blur',()=>{if(ended)return lit(over);hold=false;run()})});
   cyc.addEventListener('click',()=>{pause();stopped=!stopped;left=STEP;cyc.classList.toggle('off-now',stopped);run()});
   if(reduce)cyc.classList.add('gone');
   else if('IntersectionObserver'in window)new IntersectionObserver(es=>{pause();seen=es[0].isIntersecting;if(seen&&at<0&&!ended)lit(0);run()},{threshold:.35}).observe(box);
