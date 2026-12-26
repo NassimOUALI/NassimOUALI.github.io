@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>document.documentElement.classList.add("js")</script>
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Nassim Ouali · Ingénieur logiciel</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -94,11 +95,12 @@ section{padding-block:clamp(56px,9vw,112px)}
 .ray{background:var(--floor);color:#E7ECE6;padding-block:clamp(40px,7vw,80px)}
 .ray .sec-head p{color:#A9B5AC}
 .ray h2{color:#F1F4EF}
-.ray-stage{position:relative;border:1.5px solid #3A463F;background:#000;outline:none;touch-action:none;cursor:grab}
+.ray-stage{position:relative;border:1.5px solid #3A463F;background:#000;outline:none;touch-action:pan-y pinch-zoom;cursor:grab}
+.playing .ray-stage{touch-action:none}
 .ray-stage:active{cursor:grabbing}
 .ray-stage:focus-visible{outline:3px solid #8DA0FF;outline-offset:4px}
 .ray canvas{display:block;width:100%;height:auto;aspect-ratio:2/1;image-rendering:pixelated;max-width:100%}
-.hud{position:absolute;left:12px;bottom:10px;right:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--f-code);font-size:.72rem;color:#E7ECE6;text-shadow:0 1px 0 #000;pointer-events:none}
+.hud{position:absolute;left:12px;bottom:10px;right:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--f-code);font-size:.75rem;color:#E7ECE6;text-shadow:0 1px 0 #000;pointer-events:none}
 .hud span{padding:2px 6px;background:rgb(0 0 0/.6)}
 .ray-notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:24px;font-size:.92rem;color:#B9C4BC}
 .ray-notes b{color:#F1F4EF;display:block;font-weight:600}
@@ -265,12 +267,58 @@ section{padding-block:clamp(56px,9vw,112px)}
   h2{font-size:min(var(--s-4),11vw)}
   .contact h2{font-size:min(var(--s-5),10.5vw)}
 }
+/* sticky menu: leaves on the way down, comes back on the way up */
+html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.bar{transition:transform .22s ease-out}.bar.away{transition-duration:.16s}}
+.bar{position:sticky;top:0;z-index:10;background:var(--paper)}
+.bar.stuck{box-shadow:0 1px 0 var(--line)}
+.bar.away{transform:translateY(-101%)}
+.nav a[aria-current]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--cobalt);text-decoration-thickness:2px;text-underline-offset:6px}
+.skip{position:absolute;left:16px;top:-80px;z-index:20;padding:12px 16px;background:var(--ink);color:var(--paper);font-weight:600}
+.skip:focus{top:8px;color:var(--paper)}
+main:focus{outline:none}
+.textlink{display:inline-flex;align-items:center;min-height:44px;padding-inline:8px;font-weight:600;font-size:.95rem}
+.btn:active,.more:active,.rbtn:active,.pad button:active{transform:translateY(1px)}
+/* open/close buttons */
+.on,[aria-expanded=true]>.off,.paused #ray-pause>.off,.playing #ray-play>.off{display:none}
+[aria-expanded=true]>.on,.paused #ray-pause>.on,.playing #ray-play>.on{display:inline}
+.more{display:none;justify-self:start;min-height:44px;padding:8px 16px;font:inherit;font-size:.95rem;font-weight:600;border:1.5px solid var(--ink);border-radius:2px;background:transparent;color:var(--ink);cursor:pointer}
+/* raycaster controls */
+.ray-ctl{display:flex;align-items:center;gap:8px;min-height:48px;margin-top:12px}
+.rbtn,.pad button{min-height:44px;font:inherit;font-size:.9rem;font-weight:600;color:#F1F4EF;background:transparent;border:1.5px solid #A9B5AC;border-radius:2px;cursor:pointer}
+.rbtn{padding:0 14px}
+.rbtn:focus-visible,.pad button:focus-visible{outline-color:#8DA0FF}
+#ray-play,.pad{display:none}
+.pad{margin-left:auto;gap:8px;touch-action:none;user-select:none;-webkit-user-select:none}
+.pad button{width:46px;height:46px;padding:0;display:grid;place-items:center;touch-action:none}
+.pad svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:square;pointer-events:none}
+@media (pointer:coarse){#ray-play{display:block;background:#F1F4EF;color:#111A15;border-color:#F1F4EF}.playing .pad{display:flex}.playing #ray-pause{display:none}}
+@media (max-width:700px){
+  .js .more{display:inline-block}
+  .js .panel:not(.open),.js .work:not(.open) li:nth-child(n+4){display:none}
+  .work+.more{margin-top:20px}
+  .feat-meta a,.work h3 a,.phases a,.ray-notes a,.lines a.v{display:inline-flex;align-items:center;min-height:44px}
+  .feat-meta{gap:10px}.feat-meta a{margin-block:-4px}
+  .work h3 a{margin-block:-10px}
+  .copy,.seg button{min-height:44px}
+  .lang{overflow:visible}
+  .lang button{position:relative;padding:7px 13px}
+  .lang button:first-child{border-radius:999px 0 0 999px}.lang button:last-child{border-radius:0 999px 999px 0}
+  .lang button::after{content:"";position:absolute;inset:-8px 0}
+}
+@media (max-width:560px){
+  html{scroll-padding-top:60px}
+  .hero-cta{gap:8px}.hero-cta .btn{padding-inline:12px}.textlink{padding-inline:4px}
+  .bar{top:-53px}   /* the name row scrolls away, the links stay */
+  .nav a{padding-block:12px}
+}
 </style>
 </head>
 <body>
 
 
-<header class="wrap top">
+<a class="skip" href="#top"><span data-l="fr">Aller au contenu</span><span data-l="en">Skip to content</span></a>
+<header class="bar" id="bar"><div class="wrap top">
   <a class="mark" href="#top">N. OUALI</a>
   <nav class="nav" aria-label="Sections">
     <a href="#projets"><span data-l="fr">Projets</span><span data-l="en">Work</span></a>
@@ -282,9 +330,9 @@ section{padding-block:clamp(56px,9vw,112px)}
       <button id="lang-en" type="button" aria-pressed="false" data-set="en">EN</button>
     </span>
   </nav>
-</header>
+</div></header>
 
-<main id="top">
+<main id="top" tabindex="-1">
   <div class="wrap">
     <div class="hero">
       <div class="hero-text">
@@ -358,7 +406,8 @@ section{padding-block:clamp(56px,9vw,112px)}
         </p>
         <div class="hero-cta">
           <a class="btn primary" href="#projets"><span data-l="fr">Voir les projets</span><span data-l="en">See the work</span></a>
-          <a class="btn" href="https://github.com/NassimOUALI" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="#contact"><span data-l="fr">Me contacter</span><span data-l="en">Get in touch</span></a>
+          <a class="textlink" href="https://github.com/NassimOUALI" target="_blank" rel="noopener">GitHub</a>
         </div>
       </div>
       <figure class="portrait" style="margin:0">
@@ -402,13 +451,23 @@ section{padding-block:clamp(56px,9vw,112px)}
       <div class="sec-head">
         <h2 id="ray-h">raycast.c</h2>
         <p>
-          <span data-l="fr">Mon moteur de raycasting écrit en C avec OpenGL/GLUT, réécrit ici en JavaScript&nbsp;: algorithme DDA, textures 32×32 et correction de l’effet fish-eye. Cliquez, puis déplacez-vous avec ZQSD, WASD ou les flèches. Sur mobile, glissez.</span>
-          <span data-l="en">My raycasting engine, written in C with OpenGL/GLUT, ported here to JavaScript: DDA stepping, 32×32 textures and fish-eye correction. Click it, then move with WASD or the arrow keys. On a phone, drag.</span>
+          <span data-l="fr">Mon moteur de raycasting écrit en C avec OpenGL/GLUT, réécrit ici en JavaScript&nbsp;: algorithme DDA, textures 32×32 et correction de l’effet fish-eye. Cliquez, puis déplacez-vous avec ZQSD, WASD ou les flèches. Sur mobile, touchez Jouer.</span>
+          <span data-l="en">My raycasting engine, written in C with OpenGL/GLUT, ported here to JavaScript: DDA stepping, 32×32 textures and fish-eye correction. Click it, then move with WASD or the arrow keys. On a phone, tap Play.</span>
         </p>
       </div>
       <div class="ray-stage" id="stage" role="application" tabindex="0" aria-label="Moteur de raycasting interactif / Interactive raycaster">
         <canvas id="rc" width="384" height="192"></canvas>
         <div class="hud" aria-hidden="true"><span id="hud-pos">x 0.00 · y 0.00 · 0°</span><span class="hint" id="hud-mode">auto</span></div>
+      </div>
+      <div class="ray-ctl">
+        <button type="button" class="rbtn" id="ray-play"><span class="off"><span data-l="fr">Jouer</span><span data-l="en">Play</span></span><span class="on"><span data-l="fr">Quitter</span><span data-l="en">Exit</span></span></button>
+        <button type="button" class="rbtn" id="ray-pause"><span class="off"><span data-l="fr">Pause</span><span data-l="en">Pause</span></span><span class="on"><span data-l="fr">Reprendre</span><span data-l="en">Resume</span></span></button>
+        <div class="pad" id="ray-pad" role="group" aria-label="Déplacement / Movement">
+          <button type="button" data-k="l" aria-label="Tourner à gauche / Turn left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button type="button" data-k="f" aria-label="Avancer / Forward"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
+          <button type="button" data-k="b" aria-label="Reculer / Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+          <button type="button" data-k="r" aria-label="Tourner à droite / Turn right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
       </div>
       <div class="ray-notes">
         <p><b><span data-l="fr">Un rayon par colonne</span><span data-l="en">One ray per column</span></b><span data-l="fr">384 rayons par image, avancés case par case sur une grille 16×10 jusqu’au premier mur.</span><span data-l="en">384 rays per frame, stepped cell by cell across a 16×10 grid until each hits a wall.</span></p>
@@ -433,8 +492,9 @@ section{padding-block:clamp(56px,9vw,112px)}
           <div class="chips"><span>Python</span><span>Streamlit</span><span>RAG</span><span>YOLOv8</span><span><span data-l="fr">Multi-agents</span><span data-l="en">Multi-agent</span></span></div>
           <a href="https://vericlaim-2bsy.streamlit.app/" target="_blank" rel="noopener"><span data-l="fr">Essayer la démo</span><span data-l="en">Try the live demo</span></a>
           <a href="https://github.com/theogreson/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge/tree/BRANCH_2bsy" target="_blank" rel="noopener"><span data-l="fr">Code sur GitHub</span><span data-l="en">Code on GitHub</span></a>
+          <button type="button" class="more" data-more="how-1" aria-expanded="false" aria-controls="how-1"><span class="off"><span data-l="fr">Voir le fonctionnement</span><span data-l="en">See how it works</span></span><span class="on"><span data-l="fr">Masquer</span><span data-l="en">Hide</span></span></button>
         </div>
-        <div class="panel">
+        <div class="panel" id="how-1">
           <span class="panel-cap"><span data-l="fr">Parcours d’un dossier</span><span data-l="en">Path of a claim</span></span>
           <ol class="flow">
             <li><div><b><span data-l="fr">Quatre agents en parallèle</span><span data-l="en">Four agents in parallel</span></b><small><span data-l="fr">déclaration, devis, photos et contrat</span><span data-l="en">claim form, repair estimate, photos and policy</span></small></div></li>
@@ -453,8 +513,9 @@ section{padding-block:clamp(56px,9vw,112px)}
           <p><span data-l="fr">Un chatbot RH en français et en anglais qui répond à partir d’une base SQL et de 16 documents, en citant ses sources. Les droits d’accès sont dans la base de données, pas dans le prompt&nbsp;: un modèle trompé ne peut toujours pas lire une ligne interdite. Après corrections, aucune de nos 34 attaques de test n’a abouti.</span><span data-l="en">An HR chatbot in French and English that answers from an SQL database and 16 documents, and cites its sources. Access rights live in the database, not in the prompt: a fooled model still can’t read a forbidden row. After fixes, none of our 34 test attacks got through.</span></p>
           <div class="chips"><span>Python</span><span>PostgreSQL</span><span>pgvector</span><span>RAG</span><span>Text-to-SQL</span><span>Docker Compose</span></div>
           <a href="https://github.com/theogreson/mednumtrust-hr-challenge/tree/BRANCH_2bsy" target="_blank" rel="noopener"><span data-l="fr">Code sur GitHub</span><span data-l="en">Code on GitHub</span></a>
+          <button type="button" class="more" data-more="how-2" aria-expanded="false" aria-controls="how-2"><span class="off"><span data-l="fr">Voir le fonctionnement</span><span data-l="en">See how it works</span></span><span class="on"><span data-l="fr">Masquer</span><span data-l="en">Hide</span></span></button>
         </div>
-        <div class="panel">
+        <div class="panel" id="how-2">
           <span class="panel-cap"><span data-l="fr">Une question, trois rôles (entreprise fictive)</span><span data-l="en">One question, three roles (fictional company)</span></span>
           <p class="quote"><span data-l="fr">«&nbsp;Quel est le salaire de ce collègue&nbsp;?&nbsp;»</span><span data-l="en">“What is this colleague’s salary?”</span></p>
           <ul class="asks">
@@ -475,8 +536,9 @@ section{padding-block:clamp(56px,9vw,112px)}
           </p>
           <div class="chips"><span>Java 17</span><span>Spring Boot 3.3</span><span>JPA / Hibernate</span><span>MySQL</span><span>JWT</span><span>OpenAPI</span><span>Docker</span><span>Jenkins</span><span>JUnit · 15</span></div>
           <a href="https://github.com/NassimOUALI/PFA_LEONI" target="_blank" rel="noopener">github.com/NassimOUALI/PFA_LEONI</a>
+          <button type="button" class="more" data-more="how-3" aria-expanded="false" aria-controls="how-3"><span class="off"><span data-l="fr">Voir le fonctionnement</span><span data-l="en">See how it works</span></span><span class="on"><span data-l="fr">Masquer</span><span data-l="en">Hide</span></span></button>
         </div>
-        <div class="panel">
+        <div class="panel" id="how-3">
           <span class="panel-cap"><span data-l="fr">Cycle de vie d’une demande</span><span data-l="en">Life of a request</span></span>
           <ol class="flow">
             <li><div><b><span data-l="fr">Demande créée</span><span data-l="en">Request raised</span></b><small><span data-l="fr">articles, quantités, département, fournisseur proposé</span><span data-l="en">items, quantities, department, proposed supplier</span></small></div></li>
@@ -498,8 +560,9 @@ section{padding-block:clamp(56px,9vw,112px)}
           </p>
           <div class="chips"><span>Java</span><span>Spring Boot</span><span>JPA / Hibernate</span><span>JUnit · 17</span><span>Docker Compose</span><span>Clean Architecture</span></div>
           <a href="https://github.com/NassimOUALI/BacklogManager" target="_blank" rel="noopener">github.com/NassimOUALI/BacklogManager</a>
+          <button type="button" class="more" data-more="how-4" aria-expanded="false" aria-controls="how-4"><span class="off"><span data-l="fr">Voir le fonctionnement</span><span data-l="en">See how it works</span></span><span class="on"><span data-l="fr">Masquer</span><span data-l="en">Hide</span></span></button>
         </div>
-        <div class="panel">
+        <div class="panel" id="how-4">
           <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
             <span class="panel-cap"><span data-l="fr">Essayez les trois stratégies (backlog d’exemple)</span><span data-l="en">Try the three strategies (sample backlog)</span></span>
             <div class="seg" role="group" aria-label="Strategy">
@@ -513,7 +576,7 @@ section{padding-block:clamp(56px,9vw,112px)}
         </div>
       </article>
 
-      <ul class="work" style="margin-top:48px">
+      <ul class="work" id="work" style="margin-top:48px">
         <li><h3><a href="https://github.com/NassimOUALI/Motorola-simulator" target="_blank" rel="noopener"><span data-l="fr">Simulateur Motorola 6809</span><span data-l="en">Motorola 6809 simulator</span></a></h3>
           <p><span data-l="fr">Registres A, B, X, Y, U, S, DP, RAM, ROM et pile, avec exécution de programmes pas à pas.</span><span data-l="en">A, B, X, Y, U, S and DP registers, RAM, ROM and stack, with step-by-step program execution.</span></p>
           <span class="st">Java · Swing</span><span class="yr">2024</span></li>
@@ -539,6 +602,7 @@ section{padding-block:clamp(56px,9vw,112px)}
           <p><span data-l="fr">30 problèmes d’algorithmique résolus&nbsp;: LRU cache, trapping rain water, largest rectangle in histogram…</span><span data-l="en">30 algorithm problems solved: LRU cache, trapping rain water, largest rectangle in histogram…</span></p>
           <span class="st">Java · Python</span><span class="yr">2026</span></li>
       </ul>
+      <button type="button" class="more" data-more="work" aria-expanded="false" aria-controls="work"><span class="off"><span data-l="fr">Voir les 5 autres</span><span data-l="en">Show 5 more</span></span><span class="on"><span data-l="fr">Afficher moins</span><span data-l="en">Show fewer</span></span></button>
     </div>
   </section>
 
@@ -631,8 +695,8 @@ section{padding-block:clamp(56px,9vw,112px)}
       <h2 id="ct-h"><span data-l="fr">Restons en contact.</span><span data-l="en">Let’s connect.</span></h2>
       <p class="sub"><span data-l="fr">Envie d’échanger sur le backend, un projet ou un hackathon&nbsp;? <span style="white-space:nowrap">Écrivez-moi</span>, je suis toujours partant pour rencontrer du monde. Basé à Casablanca.</span><span data-l="en">Want to talk backend, a project or a hackathon? Write to me, I’m always up for meeting new people. Based in Casablanca.</span></p>
       <div class="lines">
-        <div><span class="k">E-mail</span><span class="v" id="v-mail">nassimouali484@gmail.com</span><button class="copy" id="cp-mail" type="button" data-copy="v-mail"><span data-l="fr">Copier</span><span data-l="en">Copy</span></button></div>
-        <div><span class="k"><span data-l="fr">Téléphone</span><span data-l="en">Phone</span></span><span class="v" id="v-tel">+212 772 907 732</span><button class="copy" id="cp-tel" type="button" data-copy="v-tel"><span data-l="fr">Copier</span><span data-l="en">Copy</span></button></div>
+        <div><span class="k">E-mail</span><a class="v" id="v-mail" href="mailto:nassimouali484@gmail.com">nassimouali484@gmail.com</a><button class="copy" id="cp-mail" type="button" data-copy="v-mail"><span data-l="fr">Copier</span><span data-l="en">Copy</span></button></div>
+        <div><span class="k"><span data-l="fr">Téléphone</span><span data-l="en">Phone</span></span><a class="v" id="v-tel" href="tel:+212772907732">+212 772 907 732</a><button class="copy" id="cp-tel" type="button" data-copy="v-tel"><span data-l="fr">Copier</span><span data-l="en">Copy</span></button></div>
         <div><span class="k">GitHub</span><a class="v" href="https://github.com/NassimOUALI" target="_blank" rel="noopener">github.com/NassimOUALI</a><span></span></div>
       </div>
       <div class="foot"><span>© 2026 Nassim Ouali</span><span>Casablanca · Agadir</span></div>
@@ -652,6 +716,26 @@ section{padding-block:clamp(56px,9vw,112px)}
   set(saved==='en'?'en':'fr');
   document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>set(b.dataset.set)));
 })();
+
+/* ---------- menu: hide on the way down, show on the way up, mark the current section ---------- */
+(function(){
+  const bar=document.getElementById('bar');let y0=scrollY;
+  addEventListener('scroll',()=>{const y=scrollY;bar.classList.toggle('stuck',y>60);
+    if(Math.abs(y-y0)<8)return;
+    bar.classList.toggle('away',y>y0&&y>160&&!bar.querySelector(':focus-visible'));y0=y},{passive:true});
+  bar.addEventListener('focusin',()=>bar.classList.remove('away'));
+  if(!('IntersectionObserver' in window))return;
+  const links=[...bar.querySelectorAll('.nav a')],io=new IntersectionObserver(es=>es.forEach(e=>{
+    const a=links.find(l=>l.hash==='#'+e.target.id);if(e.isIntersecting)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')}),{rootMargin:'-40% 0px -59% 0px'});
+  links.forEach(l=>io.observe(document.querySelector(l.hash)));
+})();
+
+/* ---------- phones: open a project's diagram, or the rest of the list ---------- */
+document.querySelectorAll('.more').forEach(b=>b.addEventListener('click',()=>{
+  const el=document.getElementById(b.dataset.more),open=el.classList.toggle('open');
+  b.setAttribute('aria-expanded',String(open));
+  if(!open)b.scrollIntoView({block:'center',behavior:'instant'});
+}));
 
 /* ---------- copy buttons ---------- */
 document.querySelectorAll('.copy').forEach(btn=>{
@@ -736,12 +820,26 @@ document.querySelectorAll('.copy').forEach(btn=>{
   const keys={};let lastInput=-1e9,turnBias=0,turnTimer=0;
   const stage=document.getElementById('stage'),hudPos=document.getElementById('hud-pos'),hudMode=document.getElementById('hud-mode');
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // phones: the page keeps scrolling over the canvas until Play is tapped; arrow buttons replace the keyboard
+  const box=stage.parentElement,playBtn=document.getElementById('ray-play'),pauseBtn=document.getElementById('ray-pause');
+  let playing=false,paused=reduce;
+  function setPlay(v){playing=v;box.classList.toggle('playing',v);for(const k in keys)keys[k]=0;if(v){setPause(false);lastInput=performance.now()}else drag=null}
+  function setPause(v){paused=v;box.classList.toggle('paused',v);if(v)stop();else start()}
+  playBtn.addEventListener('click',()=>setPlay(!playing));
+  pauseBtn.addEventListener('click',()=>setPause(!paused));
+  stage.addEventListener('click',()=>{if(matchMedia('(pointer:coarse)').matches&&!playing)setPlay(true)});
+  document.querySelectorAll('#ray-pad button').forEach(b=>{const k=b.dataset.k,up=()=>keys[k]=0;
+    b.addEventListener('pointerdown',e=>{b.setPointerCapture(e.pointerId);keys[k]=1});
+    ['pointerup','pointercancel','lostpointercapture','blur'].forEach(n=>b.addEventListener(n,up));
+    b.addEventListener('contextmenu',e=>e.preventDefault());
+    b.addEventListener('click',e=>{if(e.detail===0){keys[k]=1;setTimeout(up,180)}});   // keyboard or screen reader: one step
+  });
   const map={ArrowUp:'f',KeyW:'f',KeyZ:'f',ArrowDown:'b',KeyS:'b',ArrowLeft:'l',KeyA:'l',KeyQ:'l',ArrowRight:'r',KeyD:'r'};
-  stage.addEventListener('keydown',e=>{const k=map[e.code];if(k){keys[k]=1;lastInput=performance.now();e.preventDefault();start()}});
+  stage.addEventListener('keydown',e=>{const k=map[e.code];if(k){keys[k]=1;lastInput=performance.now();e.preventDefault();setPause(false)}});
   stage.addEventListener('keyup',e=>{const k=map[e.code];if(k)keys[k]=0});
   stage.addEventListener('blur',()=>{for(const k in keys)keys[k]=0});
   let drag=null;
-  stage.addEventListener('pointerdown',e=>{stage.focus();drag={x:e.clientX,y:e.clientY};stage.setPointerCapture(e.pointerId);lastInput=performance.now();start()});
+  stage.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&!playing)return;stage.focus({preventScroll:true});drag={x:e.clientX,y:e.clientY};stage.setPointerCapture(e.pointerId);lastInput=performance.now();setPause(false)});
   stage.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;ang+=dx*0.006;move(-dy*0.012);lastInput=performance.now()});
   const end=()=>drag=null;stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);
 
@@ -749,7 +847,8 @@ document.querySelectorAll('.copy').forEach(btn=>{
     if(!cell(Math.floor(nx+Math.cos(ang)*r),Math.floor(py)))px=nx;
     if(!cell(Math.floor(px),Math.floor(ny+Math.sin(ang)*r)))py=ny;}
   function step(dt,now){
-    const manual=now-lastInput<4000;
+    if(keys.l||keys.r||keys.f||keys.b)lastInput=now;
+    const manual=playing||now-lastInput<4000;
     if(keys.l)ang-=2.4*dt;if(keys.r)ang+=2.4*dt;if(keys.f)move(2.6*dt);if(keys.b)move(-2.0*dt);
     if(!manual){ // autopilot: wander, steer away from walls
       const ahead=cell(Math.floor(px+Math.cos(ang)*0.9),Math.floor(py+Math.sin(ang)*0.9));
@@ -798,12 +897,12 @@ document.querySelectorAll('.copy').forEach(btn=>{
   }
   let running=false,visible=true,last=0;
   function loop(now){if(!running)return;const dt=Math.min(0.05,(now-last)/1000||0);last=now;step(dt,now);render();requestAnimationFrame(loop)}
-  function start(){if(running||!visible)return;running=true;last=performance.now();requestAnimationFrame(loop)}
+  function start(){if(running||!visible||paused)return;running=true;last=performance.now();requestAnimationFrame(loop)}
   function stop(){running=false}
   render();
-  if('IntersectionObserver' in window){new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible&&!reduce)start();else if(!visible)stop()}).observe(stage)}
-  else if(!reduce)start();
-  if(reduce)stage.addEventListener('focus',start);
+  if('IntersectionObserver' in window){new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)start();else{stop();if(playing)setPlay(false)}}).observe(stage)}
+  else start();
+  box.classList.toggle('paused',paused);
 })();
 </script>
 
