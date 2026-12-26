@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,300..900&family=Instrument+Sans:ital,wght@0,400..700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
-/* Layout: sage "studio backdrop" page that continues the photo's own wall; one bold moment (a playable port of raycast.c), everything else quiet left-aligned columns on a 12-col grid. */
+/* Layout: sage "studio backdrop" page that continues the photo's own wall, quiet left-aligned columns on a 12-col grid. */
 :root{
   --paper:#C3CBC2;      /* the photo's backdrop, sampled */
   --paper-2:#B6BFB5;    /* recessed panels */
@@ -91,20 +91,6 @@ section{padding-block:clamp(56px,9vw,112px)}
 .sec-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:end;margin-bottom:40px}
 .sec-head p{color:var(--muted);max-width:52ch}
 
-/* raycaster band */
-.ray{background:var(--floor);color:#E7ECE6;padding-block:clamp(40px,7vw,80px)}
-.ray .sec-head p{color:#A9B5AC}
-.ray h2{color:#F1F4EF}
-.ray-stage{position:relative;border:1.5px solid #3A463F;background:#000;outline:none;touch-action:pan-y pinch-zoom;cursor:grab}
-.playing .ray-stage{touch-action:none}
-.ray-stage:active{cursor:grabbing}
-.ray-stage:focus-visible{outline:3px solid #8DA0FF;outline-offset:4px}
-.ray canvas{display:block;width:100%;height:auto;aspect-ratio:2/1;image-rendering:pixelated;max-width:100%}
-.hud{position:absolute;left:12px;bottom:10px;right:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--f-code);font-size:.75rem;color:#E7ECE6;text-shadow:0 1px 0 #000;pointer-events:none}
-.hud span{padding:2px 6px;background:rgb(0 0 0/.6)}
-.ray-notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:24px;font-size:.92rem;color:#B9C4BC}
-.ray-notes b{color:#F1F4EF;display:block;font-weight:600}
-.ray a{color:#C7D0FF}
 
 /* award */
 .award{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,80px);align-items:end}
@@ -241,7 +227,6 @@ section{padding-block:clamp(56px,9vw,112px)}
   .work li{grid-template-columns:minmax(0,1fr) auto}
   .work p,.work .st{grid-column:1/-1}
   .work .yr{grid-row:1;grid-column:2}
-  .ray-notes{grid-template-columns:1fr}
   .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
   .facts div:nth-child(3){padding-left:0;border-left:0}
   .facts div:nth-child(n+3){border-top:1px solid var(--line)}
@@ -253,12 +238,11 @@ section{padding-block:clamp(56px,9vw,112px)}
   .nav .lang{order:1}
   .nav a{order:2;font-size:.875rem;padding-block:11px}
   .top::after{content:"";order:1;flex-basis:100%;height:0}
-  .phases a,.ray-notes a{display:inline-block;padding-block:4px}
+  .phases a{display:inline-block;padding-block:4px}
   .job{grid-template-columns:1fr;gap:8px}
   .skills div{grid-template-columns:1fr;gap:2px}
   .lines div{grid-template-columns:minmax(0,1fr) auto}
   .lines .v{grid-row:2;grid-column:1/-1}
-  .hud .hint{display:none}
   /* keep long words inside narrow screens */
   .facts b{font-size:clamp(1.05rem,5.8vw,1.75rem);font-variation-settings:"wdth" 90}
   .facts div:nth-child(even){padding-right:0}
@@ -278,26 +262,16 @@ html{scroll-padding-top:72px}
 .skip:focus{top:8px;color:var(--paper)}
 main:focus{outline:none}
 .textlink{display:inline-flex;align-items:center;min-height:44px;padding-inline:8px;font-weight:600;font-size:.95rem}
-.btn:active,.more:active,.rbtn:active,.pad button:active{transform:translateY(1px)}
+.btn:active,.more:active{transform:translateY(1px)}
 /* open/close buttons */
-.on,[aria-expanded=true]>.off,.paused #ray-pause>.off,.playing #ray-play>.off{display:none}
-[aria-expanded=true]>.on,.paused #ray-pause>.on,.playing #ray-play>.on{display:inline}
+.on,[aria-expanded=true]>.off{display:none}
+[aria-expanded=true]>.on{display:inline}
 .more{display:none;justify-self:start;min-height:44px;padding:8px 16px;font:inherit;font-size:.95rem;font-weight:600;border:1.5px solid var(--ink);border-radius:2px;background:transparent;color:var(--ink);cursor:pointer}
-/* raycaster controls */
-.ray-ctl{display:flex;align-items:center;gap:8px;min-height:48px;margin-top:12px}
-.rbtn,.pad button{min-height:44px;font:inherit;font-size:.9rem;font-weight:600;color:#F1F4EF;background:transparent;border:1.5px solid #A9B5AC;border-radius:2px;cursor:pointer}
-.rbtn{padding:0 14px}
-.rbtn:focus-visible,.pad button:focus-visible{outline-color:#8DA0FF}
-#ray-play,.pad{display:none}
-.pad{margin-left:auto;gap:8px;touch-action:none;user-select:none;-webkit-user-select:none}
-.pad button{width:46px;height:46px;padding:0;display:grid;place-items:center;touch-action:none}
-.pad svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:square;pointer-events:none}
-@media (pointer:coarse){#ray-play{display:block;background:#F1F4EF;color:#111A15;border-color:#F1F4EF}.playing .pad{display:flex}.playing #ray-pause{display:none}}
 @media (max-width:700px){
   .js .more{display:inline-block}
   .js .panel:not(.open),.js .work:not(.open) li:nth-child(n+4){display:none}
   .work+.more{margin-top:20px}
-  .feat-meta a,.work h3 a,.phases a,.ray-notes a,.lines a.v{display:inline-flex;align-items:center;min-height:44px}
+  .feat-meta a,.work h3 a,.phases a,.lines a.v{display:inline-flex;align-items:center;min-height:44px}
   .feat-meta{gap:10px}.feat-meta a{margin-block:-4px}
   .work h3 a{margin-block:-10px}
   .copy,.seg button{min-height:44px}
@@ -422,7 +396,7 @@ main:focus{outline:none}
     </div>
   </div>
 
-  <section id="hackathon" aria-labelledby="hk-h" style="padding-bottom:0">
+  <section id="hackathon" aria-labelledby="hk-h">
     <div class="wrap award">
       <div class="award-text">
         <span class="where">AXA HackShield Graduate Hackathon · <span data-l="fr">20 décembre 2026</span><span data-l="en">20 December 2026</span></span>
@@ -446,38 +420,7 @@ main:focus{outline:none}
   </section>
 
   <!-- the one bold moment -->
-  <section class="ray" aria-labelledby="ray-h" style="margin-top:clamp(56px,9vw,112px)">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 id="ray-h">raycast.c</h2>
-        <p>
-          <span data-l="fr">Mon moteur de raycasting écrit en C avec OpenGL/GLUT, réécrit ici en JavaScript&nbsp;: algorithme DDA, textures 32×32 et correction de l’effet fish-eye. Cliquez, puis déplacez-vous avec ZQSD, WASD ou les flèches. Sur mobile, touchez Jouer.</span>
-          <span data-l="en">My raycasting engine, written in C with OpenGL/GLUT, ported here to JavaScript: DDA stepping, 32×32 textures and fish-eye correction. Click it, then move with WASD or the arrow keys. On a phone, tap Play.</span>
-        </p>
-      </div>
-      <div class="ray-stage" id="stage" role="application" tabindex="0" aria-label="Moteur de raycasting interactif / Interactive raycaster">
-        <canvas id="rc" width="384" height="192"></canvas>
-        <div class="hud" aria-hidden="true"><span id="hud-pos">x 0.00 · y 0.00 · 0°</span><span class="hint" id="hud-mode">auto</span></div>
-      </div>
-      <div class="ray-ctl">
-        <button type="button" class="rbtn" id="ray-play"><span class="off"><span data-l="fr">Jouer</span><span data-l="en">Play</span></span><span class="on"><span data-l="fr">Quitter</span><span data-l="en">Exit</span></span></button>
-        <button type="button" class="rbtn" id="ray-pause"><span class="off"><span data-l="fr">Pause</span><span data-l="en">Pause</span></span><span class="on"><span data-l="fr">Reprendre</span><span data-l="en">Resume</span></span></button>
-        <div class="pad" id="ray-pad" role="group" aria-label="Déplacement / Movement">
-          <button type="button" data-k="l" aria-label="Tourner à gauche / Turn left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <button type="button" data-k="f" aria-label="Avancer / Forward"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
-          <button type="button" data-k="b" aria-label="Reculer / Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
-          <button type="button" data-k="r" aria-label="Tourner à droite / Turn right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-        </div>
-      </div>
-      <div class="ray-notes">
-        <p><b><span data-l="fr">Un rayon par colonne</span><span data-l="en">One ray per column</span></b><span data-l="fr">384 rayons par image, avancés case par case sur une grille 16×10 jusqu’au premier mur.</span><span data-l="en">384 rays per frame, stepped cell by cell across a 16×10 grid until each hits a wall.</span></p>
-        <p><b><span data-l="fr">Distance perpendiculaire</span><span data-l="en">Perpendicular distance</span></b><span data-l="fr">La hauteur du mur dépend de la distance au plan caméra, pas au joueur, ce qui supprime la déformation.</span><span data-l="en">Wall height uses distance to the camera plane rather than to the player, which removes the warp.</span></p>
-        <p><b><span data-l="fr">Source</span><span data-l="en">Source</span></b><a href="https://github.com/NassimOUALI/C_Raycasting" target="_blank" rel="noopener">github.com/NassimOUALI/C_Raycasting</a></p>
-      </div>
-    </div>
-  </section>
-
-  <section id="projets" aria-labelledby="proj-h">
+  <section id="projets" aria-labelledby="proj-h" style="padding-top:0">
     <div class="wrap">
       <div class="sec-head">
         <h2 id="proj-h"><span data-l="fr">Projets choisis</span><span data-l="en">Selected work</span></h2>
@@ -580,6 +523,9 @@ main:focus{outline:none}
         <li><h3><a href="https://github.com/NassimOUALI/Motorola-simulator" target="_blank" rel="noopener"><span data-l="fr">Simulateur Motorola 6809</span><span data-l="en">Motorola 6809 simulator</span></a></h3>
           <p><span data-l="fr">Registres A, B, X, Y, U, S, DP, RAM, ROM et pile, avec exécution de programmes pas à pas.</span><span data-l="en">A, B, X, Y, U, S and DP registers, RAM, ROM and stack, with step-by-step program execution.</span></p>
           <span class="st">Java · Swing</span><span class="yr">2024</span></li>
+        <li><h3><a href="https://github.com/NassimOUALI/C_Raycasting" target="_blank" rel="noopener">raycast.c</a></h3>
+          <p><span data-l="fr">Moteur de raycasting&nbsp;: algorithme DDA, textures 32×32 et correction de l’effet fish-eye.</span><span data-l="en">Raycasting engine: DDA stepping, 32×32 textures and fish-eye correction.</span></p>
+          <span class="st">C · OpenGL/GLUT</span><span class="yr">2025</span></li>
         <li><h3><a href="https://github.com/NassimOUALI/ProjetJEE" target="_blank" rel="noopener">StudySync</a></h3>
           <p><span data-l="fr">Planificateur de sessions d’étude en groupe, avec config de production&nbsp;: pool C3P0, logs Logback, protection CSRF.</span><span data-l="en">Group study session planner with a production setup: C3P0 pool, Logback logging, CSRF protection.</span></p>
           <span class="st">JEE · Hibernate · JSP · MySQL</span><span class="yr">2025</span></li>
@@ -602,7 +548,7 @@ main:focus{outline:none}
           <p><span data-l="fr">30 problèmes d’algorithmique résolus&nbsp;: LRU cache, trapping rain water, largest rectangle in histogram…</span><span data-l="en">30 algorithm problems solved: LRU cache, trapping rain water, largest rectangle in histogram…</span></p>
           <span class="st">Java · Python</span><span class="yr">2026</span></li>
       </ul>
-      <button type="button" class="more" data-more="work" aria-expanded="false" aria-controls="work"><span class="off"><span data-l="fr">Voir les 5 autres</span><span data-l="en">Show 5 more</span></span><span class="on"><span data-l="fr">Afficher moins</span><span data-l="en">Show fewer</span></span></button>
+      <button type="button" class="more" data-more="work" aria-expanded="false" aria-controls="work"><span class="off"><span data-l="fr">Voir les 6 autres</span><span data-l="en">Show 6 more</span></span><span class="on"><span data-l="fr">Afficher moins</span><span data-l="en">Show fewer</span></span></button>
     </div>
   </section>
 
@@ -777,132 +723,6 @@ document.querySelectorAll('.copy').forEach(btn=>{
   };
   document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{cur=b.dataset.s;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));window.renderBacklog()}));
   window.renderBacklog();
-})();
-
-/* ---------- raycaster (port of raycast.c) ---------- */
-(function(){
-  const cv=document.getElementById('rc'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
-  const img=ctx.createImageData(W,H),buf=img.data;
-  const MAP=[
-    "1111111111111111",
-    "1000000000200001",
-    "1011110000200001",
-    "1010000000000001",
-    "1010033300011101",
-    "1000030000010001",
-    "1000030000010001",
-    "1022000000000001",
-    "1000000004400001",
-    "1111111111111111"];
-  const MW=16,MH=10,cell=(x,y)=>(x<0||y<0||x>=MW||y>=MH)?1:+MAP[y][x];
-  // 32x32 procedural textures, like the All_Textures[] table in the C version
-  const T=32,tex=[null,new Uint8Array(T*T),new Uint8Array(T*T),new Uint8Array(T*T),new Uint8Array(T*T)];
-  for(let y=0;y<T;y++)for(let x=0;x<T;x++){
-    const i=y*T+x;
-    const row=Math.floor(y/8),bx=(x+(row%2)*8)%16;               // brick
-    tex[1][i]=(y%8===0||bx===0)?0:1;
-    tex[2][i]=((x>>3)+(y>>3))%2;                                 // checkerboard (from the C source)
-    tex[3][i]=(x%6<2||y%16===0)?0:1;                             // slats
-    const dx=Math.abs((x%16)-8),dy=Math.abs((y%16)-8);           // zellige star tile
-    tex[4][i]=(dx+dy<6||(dx<2&&dy<8)||(dy<2&&dx<8))?0:1;
-  }
-  const hex=h=>{h=h.trim().replace('#','');if(h.length===3)h=h.split('').map(c=>c+c).join('');const n=parseInt(h,16);return[(n>>16)&255,(n>>8)&255,n&255]};
-  let pal;
-  function readPal(){const cs=getComputedStyle(document.documentElement);const g=n=>hex(cs.getPropertyValue(n)||'#888');
-    const dark=hex(cs.getPropertyValue('--paper'))[0]<100;
-    pal={sky:dark?[30,38,34]:[195,203,194],floor:dark?[14,18,16]:[42,53,48],
-      wall:[null,[196,204,194],[31,63,196],[141,153,143],[229,231,222]],
-      mortar:[null,[70,82,74],[214,220,240],[42,53,48],[31,63,196]],fog:dark?[18,24,21]:[150,160,152]}}
-  readPal();matchMedia('(prefers-color-scheme: dark)').addEventListener('change',readPal);
-  new MutationObserver(readPal).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-
-  let px=1.6,py=8.5,ang=0;const FOV=0.66;
-  const keys={};let lastInput=-1e9,turnBias=0,turnTimer=0;
-  const stage=document.getElementById('stage'),hudPos=document.getElementById('hud-pos'),hudMode=document.getElementById('hud-mode');
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // phones: the page keeps scrolling over the canvas until Play is tapped; arrow buttons replace the keyboard
-  const box=stage.parentElement,playBtn=document.getElementById('ray-play'),pauseBtn=document.getElementById('ray-pause');
-  let playing=false,paused=reduce;
-  function setPlay(v){playing=v;box.classList.toggle('playing',v);for(const k in keys)keys[k]=0;if(v){setPause(false);lastInput=performance.now()}else drag=null}
-  function setPause(v){paused=v;box.classList.toggle('paused',v);if(v)stop();else start()}
-  playBtn.addEventListener('click',()=>setPlay(!playing));
-  pauseBtn.addEventListener('click',()=>setPause(!paused));
-  stage.addEventListener('click',()=>{if(matchMedia('(pointer:coarse)').matches&&!playing)setPlay(true)});
-  document.querySelectorAll('#ray-pad button').forEach(b=>{const k=b.dataset.k,up=()=>keys[k]=0;
-    b.addEventListener('pointerdown',e=>{b.setPointerCapture(e.pointerId);keys[k]=1});
-    ['pointerup','pointercancel','lostpointercapture','blur'].forEach(n=>b.addEventListener(n,up));
-    b.addEventListener('contextmenu',e=>e.preventDefault());
-    b.addEventListener('click',e=>{if(e.detail===0){keys[k]=1;setTimeout(up,180)}});   // keyboard or screen reader: one step
-  });
-  const map={ArrowUp:'f',KeyW:'f',KeyZ:'f',ArrowDown:'b',KeyS:'b',ArrowLeft:'l',KeyA:'l',KeyQ:'l',ArrowRight:'r',KeyD:'r'};
-  stage.addEventListener('keydown',e=>{const k=map[e.code];if(k){keys[k]=1;lastInput=performance.now();e.preventDefault();setPause(false)}});
-  stage.addEventListener('keyup',e=>{const k=map[e.code];if(k)keys[k]=0});
-  stage.addEventListener('blur',()=>{for(const k in keys)keys[k]=0});
-  let drag=null;
-  stage.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&!playing)return;stage.focus({preventScroll:true});drag={x:e.clientX,y:e.clientY};stage.setPointerCapture(e.pointerId);lastInput=performance.now();setPause(false)});
-  stage.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;ang+=dx*0.006;move(-dy*0.012);lastInput=performance.now()});
-  const end=()=>drag=null;stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);
-
-  function move(d){const nx=px+Math.cos(ang)*d,ny=py+Math.sin(ang)*d,r=0.22*Math.sign(d||1);
-    if(!cell(Math.floor(nx+Math.cos(ang)*r),Math.floor(py)))px=nx;
-    if(!cell(Math.floor(px),Math.floor(ny+Math.sin(ang)*r)))py=ny;}
-  function step(dt,now){
-    if(keys.l||keys.r||keys.f||keys.b)lastInput=now;
-    const manual=playing||now-lastInput<4000;
-    if(keys.l)ang-=2.4*dt;if(keys.r)ang+=2.4*dt;if(keys.f)move(2.6*dt);if(keys.b)move(-2.0*dt);
-    if(!manual){ // autopilot: wander, steer away from walls
-      const ahead=cell(Math.floor(px+Math.cos(ang)*0.9),Math.floor(py+Math.sin(ang)*0.9));
-      if(ahead){if(!turnTimer){turnBias=Math.random()<.5?-1:1;turnTimer=0.6}}
-      if(turnTimer>0){ang+=turnBias*1.8*dt;turnTimer=Math.max(0,turnTimer-dt)}
-      else{ang+=Math.sin(now/2300)*0.25*dt;move(1.1*dt)}
-    }
-    hudMode.textContent=document.documentElement.lang==='en'?(manual?'manual':'auto · click & drive'):(manual?'manuel':'auto · cliquez pour piloter');
-  }
-  function render(){
-    const dX=Math.cos(ang),dY=Math.sin(ang),plX=-dY*FOV,plY=dX*FOV;
-    // sky & floor
-    for(let y=0;y<H;y++){const top=y<H/2,t=top?(H/2-y)/(H/2):(y-H/2)/(H/2);const c=top?pal.sky:pal.floor;const f=top?0:t;
-      const r=c[0]+(top?0:(pal.fog[0]-c[0])*(1-f)*0.35),g=c[1]+(top?0:(pal.fog[1]-c[1])*(1-f)*0.35),b=c[2]+(top?0:(pal.fog[2]-c[2])*(1-f)*0.35);
-      for(let x=0;x<W;x++){const i=(y*W+x)*4;buf[i]=r;buf[i+1]=g;buf[i+2]=b;buf[i+3]=255}}
-    for(let x=0;x<W;x++){
-      const cam=2*x/W-1,rX=dX+plX*cam,rY=dY+plY*cam;
-      let mx=Math.floor(px),my=Math.floor(py);
-      const ddx=Math.abs(1/rX),ddy=Math.abs(1/rY);
-      let sx,sy,sdx,sdy,side=0,hit=0;
-      if(rX<0){sx=-1;sdx=(px-mx)*ddx}else{sx=1;sdx=(mx+1-px)*ddx}
-      if(rY<0){sy=-1;sdy=(py-my)*ddy}else{sy=1;sdy=(my+1-py)*ddy}
-      for(let n=0;n<64&&!hit;n++){if(sdx<sdy){sdx+=ddx;mx+=sx;side=0}else{sdy+=ddy;my+=sy;side=1}hit=cell(mx,my)}
-      const perp=side?(sdy-ddy):(sdx-ddx);
-      const lh=Math.floor(H/Math.max(perp,0.0001));
-      let ds=Math.floor(-lh/2+H/2),de=Math.floor(lh/2+H/2);
-      let wx=side?px+perp*rX:py+perp*rY;wx-=Math.floor(wx);
-      let tx=Math.floor(wx*T);if((side===0&&rX>0)||(side===1&&rY<0))tx=T-tx-1;
-      const w=pal.wall[hit]||pal.wall[1],m=pal.mortar[hit]||pal.mortar[1];
-      const shade=side?0.78:1,fog=Math.min(1,perp/9);
-      const y0=Math.max(0,ds),y1=Math.min(H-1,de);
-      for(let y=y0;y<=y1;y++){
-        const ty=Math.min(T-1,Math.floor((y-ds)*T/lh));const c=tex[hit][ty*T+tx]?w:m;const i=(y*W+x)*4;
-        buf[i]=(c[0]*shade)*(1-fog)+pal.fog[0]*fog;buf[i+1]=(c[1]*shade)*(1-fog)+pal.fog[1]*fog;buf[i+2]=(c[2]*shade)*(1-fog)+pal.fog[2]*fog;
-      }
-    }
-    ctx.putImageData(img,0,0);
-    // minimap
-    const s=3,ox=W-MW*s-6,oy=6;
-    ctx.fillStyle='rgba(0,0,0,.45)';ctx.fillRect(ox-2,oy-2,MW*s+4,MH*s+4);
-    for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const c=cell(x,y);if(c){const k=pal.wall[c];ctx.fillStyle=`rgb(${k[0]},${k[1]},${k[2]})`;ctx.fillRect(ox+x*s,oy+y*s,s,s)}}
-    ctx.fillStyle='#ffd23f';ctx.fillRect(ox+px*s-1,oy+py*s-1,2,2);
-    ctx.strokeStyle='#ffd23f';ctx.beginPath();ctx.moveTo(ox+px*s,oy+py*s);ctx.lineTo(ox+(px+dX*2)*s,oy+(py+dY*2)*s);ctx.stroke();
-    const deg=((ang*180/Math.PI)%360+360)%360;
-    hudPos.textContent=`x ${px.toFixed(2)}  y ${py.toFixed(2)}  ${deg.toFixed(0)}°`;
-  }
-  let running=false,visible=true,last=0;
-  function loop(now){if(!running)return;const dt=Math.min(0.05,(now-last)/1000||0);last=now;step(dt,now);render();requestAnimationFrame(loop)}
-  function start(){if(running||!visible||paused)return;running=true;last=performance.now();requestAnimationFrame(loop)}
-  function stop(){running=false}
-  render();
-  if('IntersectionObserver' in window){new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)start();else{stop();if(playing)setPlay(false)}}).observe(stage)}
-  else start();
-  box.classList.toggle('paused',paused);
 })();
 </script>
 
