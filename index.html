@@ -269,7 +269,7 @@ main:focus{outline:none}
 .more{display:none;justify-self:start;min-height:44px;padding:8px 16px;font:inherit;font-size:.95rem;font-weight:600;border:1.5px solid var(--ink);border-radius:2px;background:transparent;color:var(--ink);cursor:pointer}
 @media (max-width:700px){
   .js .more{display:inline-block}
-  .js .panel:not(.open),.js .work:not(.open) li:nth-child(n+4){display:none}
+  .js .work:not(.open) li:nth-child(n+4){display:none}
   .work+.more{margin-top:20px}
   .feat-meta a,.work h3 a,.phases a,.lines a.v{display:inline-flex;align-items:center;min-height:44px}
   .feat-meta{gap:10px}.feat-meta a{margin-block:-4px}
@@ -286,6 +286,33 @@ main:focus{outline:none}
   .bar{top:-53px}   /* the name row scrolls away, the links stay */
   .nav a{padding-block:12px}
 }
+/* projects: a list of names. One lights up at a time until the visitor opens one */
+.projs{border-top:1.5px solid var(--ink)}
+.proj{border-bottom:1px solid var(--line);position:relative}
+.row{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr) 28px;gap:4px 32px;align-items:center;width:100%;min-height:92px;padding:12px 0;font:inherit;text-align:left;color:inherit;background:none;border:0;cursor:pointer}
+.nm{font-family:var(--f-display);font-weight:800;font-size:clamp(1.6rem,3.5vw,2.6rem);line-height:1.1;font-variation-settings:"wdth" 75;white-space:nowrap;transition:font-variation-settings .45s cubic-bezier(.3,.9,.3,1),color .2s}
+.sum{font-family:var(--f-body);font-weight:400;font-size:1rem;line-height:1.45;color:var(--muted);transition:color .2s}
+.lit .nm,.open>h3 .nm{font-variation-settings:"wdth" var(--wd,110);color:var(--cobalt)}
+.lit .sum,.open>h3 .sum{color:var(--ink)}
+.pm{position:relative;width:22px;height:22px;justify-self:end}
+.pm::before,.pm::after{content:"";position:absolute;left:0;right:0;top:10px;height:2.5px;background:currentColor;transition:transform .25s}
+.pm::after{transform:rotate(90deg)}
+.open .pm::after{transform:none}
+.lit .pm,.row:hover .pm{color:var(--cobalt)}
+.proj::after{content:"";position:absolute;left:0;bottom:-2px;width:100%;height:3px;background:var(--cobalt);transform:scaleX(0);transform-origin:0 0}
+.cycling .lit::after{animation:tick 3.4s linear forwards}
+.cycling.hold .lit::after{animation-play-state:paused}
+@keyframes tick{to{transform:none}}
+.js .proj:not(.open) .fold{display:none}
+.proj .feat{border:0;padding-block:12px 48px}
+@media (prefers-reduced-motion:no-preference){.js .open .feat{animation:unfold .35s ease-out}}
+@keyframes unfold{from{opacity:0;transform:translateY(-10px)}}
+.cyc{grid-column:2;justify-self:start;display:none;min-height:32px;margin-top:-14px;padding:0;font:inherit;font-size:var(--s-0);color:var(--muted);text-decoration:underline;text-underline-offset:3px;background:none;border:0;cursor:pointer}
+.cyc:hover{color:var(--ink)}
+.js .cyc{display:block}.cyc.gone{visibility:hidden}
+.cyc.off-now>.off,.cyc:not(.off-now)>.on{display:none}.cyc.off-now>.on{display:inline}
+@media (max-width:900px){.cyc{grid-column:1}}
+@media (max-width:700px){.row{grid-template-columns:minmax(0,1fr) 24px;gap:4px 12px;padding:16px 0}.nm{font-size:clamp(1.35rem,6.6vw,2.2rem)}.sum{grid-row:2;grid-column:1/-1}.pm{grid-row:1;grid-column:2}.cyc{min-height:44px;margin-top:-8px}}
 </style>
 </head>
 <body>
@@ -425,19 +452,21 @@ main:focus{outline:none}
       <div class="sec-head">
         <h2 id="proj-h"><span data-l="fr">Projets choisis</span><span data-l="en">Selected work</span></h2>
         <p><span data-l="fr">Deux projets d’IA menés en équipe, deux API Spring Boot, puis le reste de mon GitHub.</span><span data-l="en">Two AI projects built as a team, two Spring Boot APIs, then the rest of my GitHub.</span></p>
+        <button type="button" class="cyc" id="cyc"><span class="off"><span data-l="fr">Arrêter le défilement</span><span data-l="en">Stop the slideshow</span></span><span class="on"><span data-l="fr">Reprendre le défilement</span><span data-l="en">Resume the slideshow</span></span></button>
       </div>
 
-      <article class="feat" id="vericlaim">
+      <div class="projs" id="projs">
+      <article class="proj" id="vericlaim">
+        <h3><button type="button" class="row" aria-expanded="false" aria-controls="p1"><span class="nm">VeriClaim</span><span class="sum"><span data-l="fr">Un sinistre automobile devient une décision vérifiable, ligne par ligne.</span><span data-l="en">A car insurance claim becomes a decision you can check, line by line.</span></span><span class="pm" aria-hidden="true"></span></button></h3>
+        <div class="fold" id="p1"><div class="feat">
         <div class="feat-meta">
           <span class="where">AXA HackShield 2026 · <span data-l="fr">phase 1, première place</span><span data-l="en">phase 1, first place</span></span>
-          <h3>VeriClaim</h3>
           <p><span data-l="fr">Un pipeline multi-agents qui transforme un sinistre automobile en décision vérifiable ligne par ligne. Sur 200 nouveaux dossiers synthétiques&nbsp;: 200 résultats corrects et aucune citation invalide, en 100 ms environ par dossier, sans clé d’API.</span><span data-l="en">A multi-agent pipeline that turns a car insurance claim into a decision you can check line by line. On 200 fresh synthetic claims: 200 correct results and no invalid citations, at about 100 ms per claim, with no API key.</span></p>
           <div class="chips"><span>Python</span><span>Streamlit</span><span>RAG</span><span>YOLOv8</span><span><span data-l="fr">Multi-agents</span><span data-l="en">Multi-agent</span></span></div>
           <a href="https://vericlaim-2bsy.streamlit.app/" target="_blank" rel="noopener"><span data-l="fr">Essayer la démo</span><span data-l="en">Try the live demo</span></a>
           <a href="https://github.com/theogreson/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge/tree/BRANCH_2bsy" target="_blank" rel="noopener"><span data-l="fr">Code sur GitHub</span><span data-l="en">Code on GitHub</span></a>
-          <button type="button" class="more" data-more="how-1" aria-expanded="false" aria-controls="how-1"><span class="off"><span data-l="fr">Voir le fonctionnement</span><span data-l="en">See how it works</span></span><span class="on"><span data-l="fr">Masquer</span><span data-l="en">Hide</span></span></button>
         </div>
-        <div class="panel" id="how-1">
+        <div class="panel">
           <span class="panel-cap"><span data-l="fr">Parcours d’un dossier</span><span data-l="en">Path of a claim</span></span>
           <ol class="flow">
             <li><div><b><span data-l="fr">Quatre agents en parallèle</span><span data-l="en">Four agents in parallel</span></b><small><span data-l="fr">déclaration, devis, photos et contrat</span><span data-l="en">claim form, repair estimate, photos and policy</span></small></div></li>
@@ -447,18 +476,18 @@ main:focus{outline:none}
             <li><div><b><span data-l="fr">Décision ou revue humaine</span><span data-l="en">Decision or human review</span></b><small><span data-l="fr">score de fraude expliqué et projet de lettre&nbsp;; les cas incertains vont à une personne</span><span data-l="en">explained fraud score and draft letter; uncertain cases go to a person</span></small></div></li>
           </ol>
         </div>
+      </div></div>
       </article>
-
-      <article class="feat" id="mnt-rh">
+      <article class="proj" id="mnt-rh">
+        <h3><button type="button" class="row" aria-expanded="false" aria-controls="p2"><span class="nm">MNT-RH</span><span class="sum"><span data-l="fr">Un chatbot RH qui cite ses sources et ne montre que ce que chacun a le droit de voir.</span><span data-l="en">An HR chatbot that cites its sources and only shows what each person may see.</span></span><span class="pm" aria-hidden="true"></span></button></h3>
+        <div class="fold" id="p2"><div class="feat">
         <div class="feat-meta">
           <span class="where">AXA HackShield 2026 · <span data-l="fr">finale, première place</span><span data-l="en">final, first place</span></span>
-          <h3>MNT-RH</h3>
           <p><span data-l="fr">Un chatbot RH en français et en anglais qui répond à partir d’une base SQL et de 16 documents, en citant ses sources. Les droits d’accès sont dans la base de données, pas dans le prompt&nbsp;: un modèle trompé ne peut toujours pas lire une ligne interdite. Après corrections, aucune de nos 34 attaques de test n’a abouti.</span><span data-l="en">An HR chatbot in French and English that answers from an SQL database and 16 documents, and cites its sources. Access rights live in the database, not in the prompt: a fooled model still can’t read a forbidden row. After fixes, none of our 34 test attacks got through.</span></p>
           <div class="chips"><span>Python</span><span>PostgreSQL</span><span>pgvector</span><span>RAG</span><span>Text-to-SQL</span><span>Docker Compose</span></div>
           <a href="https://github.com/theogreson/mednumtrust-hr-challenge/tree/BRANCH_2bsy" target="_blank" rel="noopener"><span data-l="fr">Code sur GitHub</span><span data-l="en">Code on GitHub</span></a>
-          <button type="button" class="more" data-more="how-2" aria-expanded="false" aria-controls="how-2"><span class="off"><span data-l="fr">Voir le fonctionnement</span><span data-l="en">See how it works</span></span><span class="on"><span data-l="fr">Masquer</span><span data-l="en">Hide</span></span></button>
         </div>
-        <div class="panel" id="how-2">
+        <div class="panel">
           <span class="panel-cap"><span data-l="fr">Une question, trois rôles (entreprise fictive)</span><span data-l="en">One question, three roles (fictional company)</span></span>
           <p class="quote"><span data-l="fr">«&nbsp;Quel est le salaire de ce collègue&nbsp;?&nbsp;»</span><span data-l="en">“What is this colleague’s salary?”</span></p>
           <ul class="asks">
@@ -467,21 +496,21 @@ main:focus{outline:none}
             <li><span><span data-l="fr">Administrateur RH</span><span data-l="en">HR administrator</span></span><span class="yes"><span data-l="fr">voit le salaire</span><span data-l="en">sees the salary</span></span></li>
           </ul>
         </div>
+      </div></div>
       </article>
-
-      <article class="feat">
+      <article class="proj" id="leoni">
+        <h3><button type="button" class="row" aria-expanded="false" aria-controls="p3"><span class="nm"><span data-l="fr">API de demandes d’achat</span><span data-l="en">Purchase request API</span></span><span class="sum"><span data-l="fr">Une API qui bloque une demande d’achat dès qu’elle dépasse la ligne budgétaire.</span><span data-l="en">An API that blocks a purchase request as soon as it goes over the budget line.</span></span><span class="pm" aria-hidden="true"></span></button></h3>
+        <div class="fold" id="p3"><div class="feat">
         <div class="feat-meta">
           <span class="where">LEONI Morocco · <span data-l="fr">stage PFA, été 2026</span><span data-l="en">PFA internship, summer 2026</span></span>
-          <h3><span data-l="fr">API de demandes d’achat</span><span data-l="en">Purchase request API</span></h3>
           <p>
             <span data-l="fr">Une demande d’achat passe par plusieurs validations, et la ligne budgétaire du département est vérifiée avant qu’elle aille plus loin. Les réceptions sont certifiées, les fournisseurs notés, les données exportables. Le tout derrière JWT, conteneurisé, et construit par Jenkins à chaque push.</span>
             <span data-l="en">A purchase request goes through several approvals, and the department’s budget line is checked before it can move on. Receipts get certified, suppliers get scored, data can be exported. All behind JWT, containerised, and built by Jenkins on every push.</span>
           </p>
           <div class="chips"><span>Java 17</span><span>Spring Boot 3.3</span><span>JPA / Hibernate</span><span>MySQL</span><span>JWT</span><span>OpenAPI</span><span>Docker</span><span>Jenkins</span><span>JUnit · 15</span></div>
           <a href="https://github.com/NassimOUALI/PFA_LEONI" target="_blank" rel="noopener">github.com/NassimOUALI/PFA_LEONI</a>
-          <button type="button" class="more" data-more="how-3" aria-expanded="false" aria-controls="how-3"><span class="off"><span data-l="fr">Voir le fonctionnement</span><span data-l="en">See how it works</span></span><span class="on"><span data-l="fr">Masquer</span><span data-l="en">Hide</span></span></button>
         </div>
-        <div class="panel" id="how-3">
+        <div class="panel">
           <span class="panel-cap"><span data-l="fr">Cycle de vie d’une demande</span><span data-l="en">Life of a request</span></span>
           <ol class="flow">
             <li><div><b><span data-l="fr">Demande créée</span><span data-l="en">Request raised</span></b><small><span data-l="fr">articles, quantités, département, fournisseur proposé</span><span data-l="en">items, quantities, department, proposed supplier</span></small></div></li>
@@ -491,21 +520,21 @@ main:focus{outline:none}
             <li><div><b><span data-l="fr">Note du fournisseur</span><span data-l="en">Supplier score</span></b><small><span data-l="fr">pattern Strategy&nbsp;: moyenne simple ou pondérée</span><span data-l="en">Strategy pattern: simple or weighted average</span></small></div></li>
           </ol>
         </div>
+      </div></div>
       </article>
-
-      <article class="feat">
+      <article class="proj" id="backlog-manager">
+        <h3><button type="button" class="row" aria-expanded="false" aria-controls="p4"><span class="nm">Backlog Manager</span><span class="sum"><span data-l="fr">Un backlog Scrum avec trois façons interchangeables de classer les stories.</span><span data-l="en">A Scrum backlog with three interchangeable ways to rank stories.</span></span><span class="pm" aria-hidden="true"></span></button></h3>
+        <div class="fold" id="p4"><div class="feat">
         <div class="feat-meta">
           <span class="where"><span data-l="fr">Projet ENSA · 2026</span><span data-l="en">ENSA project · 2026</span></span>
-          <h3>Backlog Manager</h3>
           <p>
             <span data-l="fr">Une API REST pour gérer un backlog Scrum&nbsp;: projets, epics, user stories, sprints, membres. Le classement des stories est un pattern Strategy à trois implémentations, interchangeables sans toucher au reste. Architecture propre, SOLID, 17 classes de tests.</span>
             <span data-l="en">A REST API for running a Scrum backlog: projects, epics, user stories, sprints, members. Story ranking is a Strategy pattern with three implementations you can swap without touching anything else. Clean Architecture, SOLID, 17 test classes.</span>
           </p>
           <div class="chips"><span>Java</span><span>Spring Boot</span><span>JPA / Hibernate</span><span>JUnit · 17</span><span>Docker Compose</span><span>Clean Architecture</span></div>
           <a href="https://github.com/NassimOUALI/BacklogManager" target="_blank" rel="noopener">github.com/NassimOUALI/BacklogManager</a>
-          <button type="button" class="more" data-more="how-4" aria-expanded="false" aria-controls="how-4"><span class="off"><span data-l="fr">Voir le fonctionnement</span><span data-l="en">See how it works</span></span><span class="on"><span data-l="fr">Masquer</span><span data-l="en">Hide</span></span></button>
         </div>
-        <div class="panel" id="how-4">
+        <div class="panel">
           <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
             <span class="panel-cap"><span data-l="fr">Essayez les trois stratégies (backlog d’exemple)</span><span data-l="en">Try the three strategies (sample backlog)</span></span>
             <div class="seg" role="group" aria-label="Strategy">
@@ -517,7 +546,9 @@ main:focus{outline:none}
           <ol class="backlog" id="backlog" aria-live="polite"></ol>
           <p class="formula" id="formula"></p>
         </div>
+      </div></div>
       </article>
+      </div>
 
       <ul class="work" id="work" style="margin-top:48px">
         <li><h3><a href="https://github.com/NassimOUALI/Motorola-simulator" target="_blank" rel="noopener"><span data-l="fr">Simulateur Motorola 6809</span><span data-l="en">Motorola 6809 simulator</span></a></h3>
@@ -674,6 +705,46 @@ main:focus{outline:none}
   const links=[...bar.querySelectorAll('.nav a')],io=new IntersectionObserver(es=>es.forEach(e=>{
     const a=links.find(l=>l.hash==='#'+e.target.id);if(e.isIntersecting)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')}),{rootMargin:'-40% 0px -59% 0px'});
   links.forEach(l=>io.observe(document.querySelector(l.hash)));
+})();
+
+/* ---------- projects: names light up in turn; a click opens one and ends the tour ---------- */
+(function(){
+  const box=document.getElementById('projs'),items=[...box.children],cyc=document.getElementById('cyc');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,STEP=3400;
+  let at=-1,timer=0,left=STEP,since=0,ended=reduce,stopped=false,seen=false,hold=false;
+  const lit=i=>{at=i;items.forEach((x,n)=>x.classList.toggle('lit',n===i))};
+  const on=()=>!ended&&!stopped&&seen&&!hold;
+  function run(){clearTimeout(timer);box.classList.toggle('cycling',!ended&&!stopped);box.classList.toggle('hold',!on());if(on()){since=performance.now();timer=setTimeout(next,left)}}
+  function next(){left=STEP;lit((at+1)%items.length);run()}
+  function pause(){if(on())left=Math.max(300,left-(performance.now()-since))}
+  function end(){pause();ended=true;clearTimeout(timer);lit(-1);cyc.classList.add('gone');run()}
+  function open(x,force){
+    end();const b=x.querySelector('.row'),y=b.getBoundingClientRect().top,to=force||!x.classList.contains('open');
+    items.forEach(z=>{const o=z===x&&to;z.classList.toggle('open',o);z.querySelector('.row').setAttribute('aria-expanded',String(o))});
+    scrollBy({top:b.getBoundingClientRect().top-y,behavior:'instant'});            // the clicked name stays under the pointer
+  }
+  items.forEach((x,i)=>{const b=x.querySelector('.row');
+    b.addEventListener('click',()=>open(x));
+    b.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse'||ended)return;pause();hold=true;if(at!==i)left=STEP;lit(i);run()});
+    b.addEventListener('pointerleave',e=>{if(e.pointerType!=='mouse'||ended)return;hold=false;run()});
+    b.addEventListener('focus',()=>{if(ended||!b.matches(':focus-visible'))return;pause();hold=true;left=STEP;lit(i);run()});
+    b.addEventListener('blur',()=>{if(ended)return;hold=false;run()})});
+  cyc.addEventListener('click',()=>{pause();stopped=!stopped;left=STEP;cyc.classList.toggle('off-now',stopped);run()});
+  if(reduce)cyc.classList.add('gone');
+  else if('IntersectionObserver'in window)new IntersectionObserver(es=>{pause();seen=es[0].isIntersecting;if(seen&&at<0&&!ended)lit(0);run()},{threshold:.35}).observe(box);
+  else cyc.classList.add('gone');
+  // links to a project (hackathon section, shared links) open it
+  const fromHash=()=>{const x=items.find(z=>'#'+z.id===location.hash);if(x){open(x,true);x.scrollIntoView()}};
+  addEventListener('hashchange',fromHash);
+  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{if(a.hash===location.hash)fromHash()}));
+  // each name stretches as wide as its column allows
+  function fit(){const m=document.createElement('span');m.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;left:0;top:0';document.body.append(m);
+    items.forEach(x=>{const n=x.querySelector('.nm'),s=getComputedStyle(n);for(const k of['fontFamily','fontSize','fontWeight'])m.style[k]=s[k];m.textContent=n.innerText;let lo=75,hi=130;
+      while(hi-lo>1){const w=(lo+hi)/2;m.style.fontVariationSettings='"wdth" '+w;if(m.getBoundingClientRect().width<=n.clientWidth-4)lo=w;else hi=w}
+      x.style.setProperty('--wd',lo)});m.remove()}
+  document.fonts.load('800 40px Anybody').then(fit,fit).then(()=>{if(location.hash)fromHash()});
+  let ft;addEventListener('resize',()=>{clearTimeout(ft);ft=setTimeout(fit,120)});
+  new MutationObserver(fit).observe(document.documentElement,{attributes:true,attributeFilter:['data-lang']});
 })();
 
 /* ---------- phones: open a project's diagram, or the rest of the list ---------- */
