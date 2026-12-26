@@ -172,12 +172,12 @@ section{padding-block:clamp(56px,9vw,112px)}
 /* other work */
 
 /* experience */
-.xp{display:grid;gap:0;border-top:1.5px solid var(--ink)}
-.job{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,4fr) minmax(0,6fr);gap:24px;padding-block:26px;border-bottom:1px solid var(--line)}
+.xp{position:relative;--gx:104px}
+.job{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,4fr) minmax(0,6fr);gap:4px 24px;padding:30px 0 30px var(--gx);min-height:112px;align-content:start}
 .job time{font-variant-numeric:tabular-nums;font-size:.9rem;color:var(--muted)}
 .job .co{font-family:var(--f-display);font-weight:800;font-variation-settings:"wdth" 108;font-size:1.3rem;line-height:1.15}
 .job .role{color:var(--muted);font-size:.9rem}
-.job ul{margin:0;padding-left:1.1em;display:grid;gap:6px}
+.job ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .job .figure{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}
 .job .figure b{font-family:var(--f-display);font-weight:900;font-variation-settings:"wdth" 130;font-size:var(--s-3);color:var(--cobalt);line-height:1}
 .job .figure s{color:var(--muted);text-decoration-thickness:2px}
@@ -188,11 +188,6 @@ section{padding-block:clamp(56px,9vw,112px)}
 .skills div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,5fr);gap:16px;padding-block:14px;border-bottom:1px solid var(--line)}
 .skills dt{font-weight:600;font-size:.92rem}
 .skills dd{margin:0;color:var(--ink);font-size:.95rem}
-.edu{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
-.edu li{padding-block:14px;border-bottom:1px solid var(--line);display:grid;gap:2px}
-.edu time{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
-.edu b{font-weight:600}
-.edu span{font-size:.92rem;color:var(--muted)}
 .side-h{font-family:var(--f-display);font-weight:800;font-variation-settings:"wdth" 115;font-size:var(--s-2);margin-bottom:14px}
 .langs{margin-top:28px;display:grid;gap:6px;font-size:.95rem}
 
@@ -215,7 +210,7 @@ section{padding-block:clamp(56px,9vw,112px)}
   .portrait{max-width:420px;justify-self:center}
   .sec-head,.feat,.two{grid-template-columns:1fr}
   .job{grid-template-columns:1fr 2fr}
-  .job>div:last-child{grid-column:1/-1}
+  .job:not(.study)>div:last-child{grid-column:1/-1}
   .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
   .facts div:nth-child(3){padding-left:0;border-left:0}
   .facts div:nth-child(n+3){border-top:1px solid var(--line)}
@@ -329,6 +324,19 @@ main:focus{outline:none}
 .mini input{position:absolute;left:14px;right:14px;bottom:8px;width:calc(100% - 28px);height:28px;margin:0;accent-color:var(--cobalt);cursor:grab}
 @media (max-width:900px){.minis{grid-template-columns:repeat(2,minmax(0,1fr))}.mini-head{grid-template-columns:1fr}}
 @media (max-width:700px){.minis{grid-template-columns:1fr}.mini-head{margin-top:56px}.mini input{height:36px}}
+/* path drawn like a git history: studies are the main line, companies are branches */
+.graph{position:absolute;left:0;top:0;width:var(--gx);height:100%;overflow:visible;pointer-events:none}
+.graph path{fill:none;stroke-linecap:round}
+.graph .m{stroke:var(--ink);stroke-width:4}.graph .b{stroke:var(--cobalt);stroke-width:3;transition:stroke-width .2s}
+.graph .d{fill:var(--cobalt);stroke:var(--paper);stroke-width:3;transition:r .2s}
+.graph .s{fill:var(--paper);stroke:var(--ink);stroke-width:4}
+.graph .ghost path{stroke:var(--line);opacity:.55}.graph .ghost circle{fill:var(--line);stroke:var(--paper);opacity:.7}
+.graph .hot .b{stroke-width:6}.graph .hot .d{r:8px}
+.job.study{padding-block:26px;min-height:0}
+.job.study .co{color:var(--ink)}
+.job:not(.study):hover .co{color:var(--cobalt)}
+@media (max-width:900px){.xp{--gx:80px}}
+@media (max-width:560px){.xp{--gx:56px}.job{padding-block:26px}}
 </style>
 </head>
 <body>
@@ -613,10 +621,11 @@ main:focus{outline:none}
   <section id="parcours" aria-labelledby="xp-h" style="padding-top:0">
     <div class="wrap">
       <div class="sec-head">
-        <h2 id="xp-h"><span data-l="fr">En entreprise</span><span data-l="en">Experience</span></h2>
-        <p><span data-l="fr">Cinq stages et missions depuis 2023, de l’industrie automobile au BTP.</span><span data-l="en">Five internships and freelance jobs since 2023, from automotive to construction.</span></p>
+        <h2 id="xp-h"><span data-l="fr">Études et entreprise</span><span data-l="en">Study and work</span></h2>
+        <p><span data-l="fr">Cinq stages et missions depuis 2023, de l’industrie automobile au BTP. La ligne, ce sont mes études. Chaque branche est une entreprise, et chaque point, une chose que j’y ai faite.</span><span data-l="en">Five internships and freelance jobs since 2023, from automotive to construction. The line is my studies. Each branch is a company, and each dot is something I did there.</span></p>
       </div>
       <div class="xp">
+        <svg class="graph" aria-hidden="true"></svg>
         <div class="job">
           <time>07 – 08 / 2026</time>
           <div><div class="co">LEONI Morocco</div><div class="role"><span data-l="fr">Stagiaire ingénieur, IT · Berrechid</span><span data-l="en">Engineering intern, IT · Berrechid</span></div></div>
@@ -633,6 +642,10 @@ main:focus{outline:none}
             <li><span data-l="fr">Pages WordPress pour les clients de l’agence.</span><span data-l="en">WordPress pages for the agency’s clients.</span></li>
             <li><span data-l="fr">Échanges directs avec les clients du brief jusqu’à la livraison.</span><span data-l="en">Worked directly with clients from brief to delivery.</span></li>
           </ul></div>
+        </div>
+        <div class="job study">
+          <time>2024 – 2027</time>
+          <div><div class="co">ENSA Agadir</div><div class="role"><span data-l="fr">Cycle ingénieur, Génie Logiciel</span><span data-l="en">Engineering degree, Software Engineering</span></div></div>
         </div>
         <div class="job">
           <time><span data-l="fr">Été 2024</span><span data-l="en">Summer 2024</span></time>
@@ -653,12 +666,20 @@ main:focus{outline:none}
             <li><span data-l="fr">Intégration et optimisation des bases de données entre équipes.</span><span data-l="en">Integrated and tuned the databases shared between teams.</span></li>
           </ul><div class="chips" style="margin-top:10px"><span>React</span><span>Node.js</span><span>REST</span></div></div>
         </div>
+        <div class="job study">
+          <time>2023 – 2024</time>
+          <div><div class="co">FST Settat</div><div class="role"><span data-l="fr">Licence en Génie Informatique</span><span data-l="en">Bachelor’s in Computer Engineering</span></div></div>
+        </div>
         <div class="job">
           <time>06 – 08 / 2023</time>
           <div><div class="co">Deli’s</div><div class="role"><span data-l="fr">Stagiaire frontend · restauration</span><span data-l="en">Frontend intern · food service</span></div></div>
           <div><ul>
             <li><span data-l="fr">Interfaces responsives en HTML, CSS et JavaScript, optimisées et testées sur plusieurs navigateurs.</span><span data-l="en">Responsive interfaces in HTML, CSS and JavaScript, tuned for speed and tested across browsers.</span></li>
           </ul></div>
+        </div>
+        <div class="job study first">
+          <time>2021 – 2023</time>
+          <div><div class="co">FST Settat</div><div class="role"><span data-l="fr">DEUST Mathématiques, Informatique, Physique</span><span data-l="en">DEUST in Maths, Computer Science and Physics</span></div></div>
         </div>
       </div>
     </div>
@@ -679,12 +700,6 @@ main:focus{outline:none}
         </dl>
       </div>
       <div>
-        <p class="side-h"><span data-l="fr">Formation</span><span data-l="en">Education</span></p>
-        <ul class="edu">
-          <li><time>2024 – 2027</time><b>ENSA Agadir</b><span><span data-l="fr">Cycle ingénieur, Génie Logiciel</span><span data-l="en">Engineering degree, Software Engineering</span></span></li>
-          <li><time>2023 – 2024</time><b>FST Settat</b><span><span data-l="fr">Licence en Génie Informatique</span><span data-l="en">Bachelor’s in Computer Engineering</span></span></li>
-          <li><time>2021 – 2023</time><b>FST Settat</b><span><span data-l="fr">DEUST Mathématiques, Informatique, Physique</span><span data-l="en">DEUST in Maths, Computer Science and Physics</span></span></li>
-        </ul>
         <div class="langs">
           <p class="side-h" style="margin:0 0 6px"><span data-l="fr">Hors du code</span><span data-l="en">Off the keyboard</span></p>
           <p><span data-l="fr">Arabe (maternelle), français et anglais courants.</span><span data-l="en">Arabic (native), fluent French and English.</span></p>
@@ -837,6 +852,30 @@ main:focus{outline:none}
   new MutationObserver(()=>minis.forEach(m=>m.paint())).observe(document.documentElement,{attributes:true,attributeFilter:['data-lang']});
   // each one plays once when it first comes into view
   if(!reduce&&'IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.filter(e=>e.isIntersecting).forEach((e,i)=>{io.unobserve(e.target);setTimeout(e.target.play,i*220)}),{threshold:.6});minis.forEach(m=>io.observe(m))}
+})();
+
+/* ---------- path: one main line, a branch per company, a dot per thing done ---------- */
+(function(){
+  const xp=document.querySelector('.xp'),svg=xp.querySelector('.graph'),rows=[...xp.querySelectorAll('.job')],reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let H=0,clip=null;
+  function draw(){
+    const box=xp.getBoundingClientRect(),W=svg.getBoundingClientRect().width,m=12,b=Math.round(W*.58);H=box.height;
+    const mid=e=>{const q=e.getBoundingClientRect(),lh=parseFloat(getComputedStyle(e).lineHeight)||24;return q.top-box.top+Math.min(q.height,lh)/2},end=mid(rows[rows.length-1].querySelector('.co'));
+    let g='',lines=`<path class="m" d="M${m} 4V${end.toFixed(1)}"/>`;
+    rows.forEach((r,i)=>{const q=r.getBoundingClientRect(),t=q.top-box.top;
+      if(r.classList.contains('study')){g+=`<circle class="s" cx="${m}" cy="${mid(r.querySelector('.co')).toFixed(1)}" r="8"/>`;return}
+      const y0=t+4,y1=t+q.height-4,k=30,a=.6*k;
+      g+=`<g data-i="${i}"><path class="b" d="M${m} ${y1}C${m} ${y1-a} ${b} ${y1-k+a} ${b} ${y1-k}V${y0+k}C${b} ${y0+k-a} ${m} ${y0+a} ${m} ${y0}"/>`+
+        [...r.querySelectorAll('li')].map(l=>`<circle class="d" cx="${b}" cy="${mid(l).toFixed(1)}" r="6"/>`).join('')+'</g>'});
+    svg.innerHTML=`<defs><clipPath id="gc"><rect x="-10" y="-10" width="${W+20}" height="0"/></clipPath></defs><g class="ghost">${lines+g}</g><g clip-path="url(#gc)">${lines+g}</g>`;
+    clip=svg.querySelector('#gc rect');grow()}
+  // the ink follows the reader down the page
+  function grow(){if(!clip)return;const top=xp.getBoundingClientRect().top,atEnd=innerHeight+scrollY>=document.documentElement.scrollHeight-4;
+    clip.setAttribute('height',reduce||atEnd?H+20:Math.max(0,Math.min(H+20,innerHeight*.68-top+10)))}
+  rows.forEach((r,i)=>{const hot=v=>svg.querySelectorAll(`[data-i="${i}"]`).forEach(g=>g.classList.toggle('hot',v));r.addEventListener('pointerenter',()=>hot(true));r.addEventListener('pointerleave',()=>hot(false))});
+  let q=0;addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(()=>{q=0;grow()})},{passive:true});
+  if('ResizeObserver'in window)new ResizeObserver(draw).observe(xp);else{addEventListener('resize',draw);draw()}
+  new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-lang']});
 })();
 
 /* ---------- phones: open a project's diagram, or the rest of the list ---------- */
